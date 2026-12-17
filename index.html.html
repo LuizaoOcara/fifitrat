@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2a41">
+<meta name="description" content="Fifitrat – o app do personal trainer e do aluno.">
+<title>Fifitrat</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADRElEQVR4Xu3cwW0cNwBA0Ungq1OBOlAXuqWgNBEXkTJ8SxfpIB2kASMIYARI5J3Zv+aSxHtnEiK5XwQ0s9APP/3263HRx0+fL85gWz9uuzOGEBCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIJIPafZFf/7x+/kZL69v5wdvb9qjG3cDXTqC4/h7/NUpu7p6DiOPblBAV4/gq7snbuPuE7h74iUjAoo7idOXFvcep58xIiA2JiASAZEIiERAJAIiERCJgEiGvgt7iP99OLbii7M9NrLYDfTeo9WRb38eYpuNrBTQzQfzNwdM4uY6bw6YxzIBnTzTk8Oe6OQKTw57umUCYk4CIhEQiYBIBEQiIBIBkQiIREAkAiJZ4238pef6lwbPbImNuIFIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERDJGl8oe3l9O//tqsn/1culjZwf/CxuIBIBkQiIREAkAiIREImASAREIiCSZQI6+Xz55LAnOrnCk8OebpmAmNNKAd38pbw5YBI313lzwDxWCug43j3Zl9e3hQ59p42s8Tb+39YK5Rv22MhiNxCzERCJgEgERCIgEgGRCIhkREDxgUecvrS49zj9jBEBsbFBAd39q3D3xG3cfQJ3T7xkUEDfePvznuVeb30/V1MYeXRD34VdPQi+mvboxt1AbElAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIJKh3wca769ffh7/Q//r46fPMyzje9j5BpqknuOYaCUPt21A89Tzj9nW8yjbBsQYAiIREMm2Ac32h89s63mUbQM6jok+s13rOY7dnwNt/MlNYucbiAEERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkXwBE2aG7tvQb/MAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADRElEQVR4Xu3cwW0cNwBA0Ungq1OBOlAXuqWgNBEXkTJ8SxfpIB2kASMIYARI5J3Zv+aSxHtnEiK5XwQ0s9APP/3263HRx0+fL85gWz9uuzOGEBCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIJIPafZFf/7x+/kZL69v5wdvb9qjG3cDXTqC4/h7/NUpu7p6DiOPblBAV4/gq7snbuPuE7h74iUjAoo7idOXFvcep58xIiA2JiASAZEIiERAJAIiERCJgEiGvgt7iP99OLbii7M9NrLYDfTeo9WRb38eYpuNrBTQzQfzNwdM4uY6bw6YxzIBnTzTk8Oe6OQKTw57umUCYk4CIhEQiYBIBEQiIBIBkQiIREAkAiJZ4238pef6lwbPbImNuIFIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERDJGl8oe3l9O//tqsn/1culjZwf/CxuIBIBkQiIREAkAiIREImASAREIiCSZQI6+Xz55LAnOrnCk8OebpmAmNNKAd38pbw5YBI313lzwDxWCug43j3Zl9e3hQ59p42s8Tb+39YK5Rv22MhiNxCzERCJgEgERCIgEgGRCIhkREDxgUecvrS49zj9jBEBsbFBAd39q3D3xG3cfQJ3T7xkUEDfePvznuVeb30/V1MYeXRD34VdPQi+mvboxt1AbElAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIJKh3wca769ffh7/Q//r46fPMyzje9j5BpqknuOYaCUPt21A89Tzj9nW8yjbBsQYAiIREMm2Ac32h89s63mUbQM6jok+s13rOY7dnwNt/MlNYucbiAEERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkXwBE2aG7tvQb/MAAAAASUVORK5CYII=">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fifitrat">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: app de academia direto, firme, sem enfeite.
+   IDEA: a ficha de treino da academia — faixa escura no topo, linhas numeradas, carimbo verde de "feito".
+   PICTURE: no aluno, o treino do dia com o botão grande de iniciar; no personal, a lista de alunos com o status do treino.
+   COLOUR and TYPE: grafite #1b2a41, papel branco, verde-água #0e9f8a de acento; Barlow Condensed nos títulos, Barlow no texto.
+   LAYOUT: uma coluna para o polegar, barra de navegação fixa embaixo, cartões. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#0f1316);--paper:light-dark(#ffffff,#181d22);--ink:light-dark(#15191e,#e9edf0);--mute:light-dark(#5d6873,#9aa6b1);--line:light-dark(#dde3e8,#2a323a);--head:#1b2a41;--acc:#0e9f8a;--accs:light-dark(#e3f5f1,#12322d);--warn:#d9534f;--warns:light-dark(#fbe3e2,#3c1918);--amb:light-dark(#b7791f,#e0a84a);--ambs:light-dark(#fdf1dc,#3a2c12)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body.travado{overflow:hidden}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.08}
+h2{font-size:26px}h3{font-size:20px}
+a{color:var(--acc)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mute);font-weight:600}
+label>input,label>select,label>textarea{margin-top:4px}
+button,.btn{font:600 15px Barlow,sans-serif;min-height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button:disabled{opacity:.6;cursor:default}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.perigo{color:var(--warn)}
+.grande{min-height:58px;font-size:19px;width:100%;border-radius:14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fim{justify-content:flex-end}.entre{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dica{font-size:14px;color:var(--mute);margin:6px 0 0}
+.vazio{color:var(--mute);text-align:center;padding:26px 10px}
+
+/* estrutura */
+.topo{background:var(--head);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 14px;border-left:6px solid var(--acc);display:flex;align-items:center;gap:10px}
+.topo h1{font-size:26px;flex:1}
+.topo small{display:block;font:500 13px Barlow,sans-serif;color:#9fe3d6}
+.topo button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);min-height:40px}
+.wrap{max-width:900px;margin:0 auto;padding:14px max(3vw,12px) calc(96px + env(safe-area-inset-bottom))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.nav button{flex:1;flex-direction:column;gap:0;border:0;background:transparent;font-size:12px;color:var(--mute);min-height:54px;padding:0 4px}
+.nav button b{font-size:20px;line-height:1.1}
+.nav button.on{color:var(--acc)}
+.voltar{background:transparent;border:0;color:var(--acc);padding:0 4px;min-height:40px;font-size:16px}
+.abas{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.abas button{flex:none;line-height:1.15;padding:6px 14px}
+.abas button small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.abas button.on{background:var(--head);color:#fff;border-color:var(--head)}
+
+/* login */
+.login{min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--head)}
+.login .card{width:min(420px,100%);margin:0}
+.logo{font:700 44px "Barlow Condensed",sans-serif;letter-spacing:.5px;color:var(--acc)}
+.login .logo{text-align:center}
+.carregando{min-height:100dvh;display:grid;place-content:center;text-align:center;background:var(--head);color:#9fe3d6}
+
+/* lista de alunos */
+.lista{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;padding:12px 14px;min-height:64px;font-weight:500;width:100%}
+.item b{font-size:17px}.item small{grid-column:1;color:var(--mute);font-size:13px}
+.chip{grid-row:1/3;grid-column:2;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--accs);color:var(--acc)}
+.chip.am{background:var(--ambs);color:var(--amb)}.chip.red{background:var(--warns);color:var(--warn)}.chip.cinza{background:var(--bg);color:var(--mute)}
+.aviso{background:var(--warns);color:var(--warn);border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:12px}
+.ok-box{background:var(--accs);border-radius:12px;padding:12px 14px}
+
+/* editor de treino */
+.resumo{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--accs);border-radius:12px;padding:10px 12px;margin:10px 0 12px;font-size:15px}
+.resumo b{font:700 24px "Barlow Condensed",sans-serif}
+.resumo .alerta{color:var(--warn);font-weight:600}
+.ex{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--paper)}
+.ex.bi{border-left:5px solid var(--acc);background:var(--accs)}
+.num{font:700 28px "Barlow Condensed",sans-serif;color:var(--acc);text-align:center;line-height:1}
+.f4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ferr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.ferr button{min-width:46px;padding:0 10px}
+.ferr a{margin-left:auto;font-weight:600;text-decoration:none;padding:10px 4px}
+.vol{display:grid;gap:7px;margin-top:10px}
+.vr{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px}
+.vb{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.vb i{display:block;height:100%;border-radius:7px;background:var(--acc)}
+.vb i.lo{background:var(--amb)}.vb i.hi{background:var(--warn)}
+.vr span:last-child{text-align:right;font-weight:600}
+.ac{position:absolute;z-index:30;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.2);display:none;max-height:55vh;overflow-y:auto}
+.ac button{display:flex;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;justify-content:flex-start;text-align:left;padding:6px 10px;min-height:50px;font-weight:500}
+.ac button.sel,.ac button:hover{background:var(--accs)}
+.ac img,.ac .ni{width:38px;height:38px;border-radius:6px;object-fit:cover;flex:none;background:var(--bg)}
+.ac small{display:block;color:var(--mute);font-size:12px}
+.ac .novo{color:var(--acc);font-weight:700}
+
+/* aluno: treino do dia */
+.hero{background:var(--head);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+.hero h2{font-size:32px}.hero p{margin:4px 0 0;color:#9fe3d6}
+.dias{display:grid;gap:8px;margin-top:14px}
+.dia-btn{justify-content:space-between;text-align:left;min-height:64px;padding:10px 14px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.dia-btn small{display:block;font-weight:500;color:#9fe3d6}
+.exa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:10px}
+.exa.feito{background:var(--accs);border-color:var(--acc)}
+.exa img,.exa .ph{width:84px;height:84px;border-radius:10px;object-fit:cover;background:var(--bg)}
+.exa .ph{display:grid;place-items:center;font:700 30px "Barlow Condensed",sans-serif;color:var(--acc)}
+.exa h3{font-size:20px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:15px;margin:4px 0}
+.meta b{font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);background:var(--accs);border-radius:6px;padding:1px 7px}
+.check{width:100%;margin-top:8px}
+.exa.feito .check{background:var(--acc);border-color:var(--acc);color:#fff}
+.det{font-size:15px;margin:6px 0 0}
+details.mais summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px;padding:6px 0}
+.fixa{position:sticky;top:0;z-index:5}
+.barra-treino{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.barra-treino b{font:700 26px "Barlow Condensed",sans-serif}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.prog i{display:block;height:100%;background:var(--acc)}
+
+/* evolução */
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.fotos figure{margin:0;position:relative}
+.fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--bg);display:block}
+.fotos figcaption{font-size:12px;color:var(--mute);margin-top:2px}
+.tabela{width:100%;border-collapse:collapse;font-size:14px}
+.tabela th,.tabela td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tabela th:first-child,.tabela td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.graf{width:100%;height:auto;display:block;margin-top:6px}
+.gt{font:12px Barlow,sans-serif;fill:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font:700 30px "Barlow Condensed",sans-serif;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mute)}
+.sess{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sess small{color:var(--mute)}
+
+/* modal e aviso */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:40;padding:10px}
+.dlg{width:min(620px,100%);max-height:92dvh;overflow:auto;margin:0}
+@media(min-width:700px){.modal{align-items:center}}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--head);color:#fff;padding:11px 16px;border-radius:10px;display:flex;gap:10px;align-items:center;z-index:50;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+.toast button{min-height:34px;background:var(--acc);border:0;color:#fff}
+
+@media(max-width:560px){.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.ex{grid-template-columns:1fr}.num{text-align:left}.vr{grid-template-columns:90px minmax(0,1fr) 42px}}
+@media(prefers-reduced-motion:no-preference){.exa,.ex{transition:background .2s,border-color .2s}.vb i,.prog i{transition:width .3s}}
+
+</style>
+</head>
+<body>
+<div id="app"><div class="carregando"><div class="logo">Fifitrat</div><p>Carregando…</p></div></div>
+<div id="toast" class="toast" hidden role="status"></div>
+<script type="module">
+// ===== js/lib.js =====
+const __lib = (() => {
+// Fifitrat – banco de exercícios padrão e cálculos do treino
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+const METODOS = ['Normal','Bi-set','Drop-set (última série)','Rest-pause (última série)','Circuito','Isometria / pausa'];
+const GRUPOS = ['Peito','Costas','Ombros','Bíceps','Tríceps','Quadríceps','Posterior','Glúteo','Panturrilha','Core','Lombar','Condicionamento','Mobilidade'];
+
+// Biblioteca: nome -> [grupos (1º = principal), como fazer, substituição]
+const LIB = {
+'Supino reto com barra':['Peito,Tríceps,Ombros','Escápulas juntas e para baixo, pés firmes. Desça a barra controlando até o meio do peito e empurre.','Supino reto com halteres'],
+'Supino reto com halteres':['Peito,Tríceps,Ombros','Desça os halteres juntos até a linha do peito, cotovelos a ~45° do tronco.','Supino reto na máquina'],
+'Supino reto na máquina':['Peito,Tríceps,Ombros','Ombros encaixados no banco. Empurre sem travar o cotovelo e volte devagar.','Supino reto com halteres'],
+'Supino inclinado com halteres':['Peito,Ombros,Tríceps','Banco a 30°. Desça os halteres com controle até a linha do peito.','Supino inclinado na máquina'],
+'Supino inclinado na máquina':['Peito,Ombros,Tríceps','Ombros colados no apoio. Empurre sem travar o cotovelo.','Supino inclinado com halteres'],
+'Supino inclinado no Smith':['Peito,Ombros,Tríceps','Banco a 30°, barra descendo na parte alta do peito.','Supino inclinado com halteres'],
+'Supino declinado articulado':['Peito,Tríceps','Peito aberto, empurre para baixo e à frente sem tirar os ombros do apoio.','Crossover de cima para baixo'],
+'Voador (peck deck)':['Peito','Cotovelos levemente dobrados. Feche apertando o peito, segure 1s e volte devagar.','Crucifixo na polia'],
+'Crucifixo na polia':['Peito','Braços levemente dobrados, feche à frente do peito sem mudar o ângulo do cotovelo.','Voador (peck deck)'],
+'Crossover na polia':['Peito','Passo à frente, tronco levemente inclinado. Junte as mãos à frente do quadril.','Voador (peck deck)'],
+'Flexão de braço':['Peito,Tríceps,Core','Corpo em linha reta, desça o peito perto do chão e empurre.','Supino reto na máquina'],
+'Pullover com halter':['Costas,Peito','Deitado no banco, braços quase esticados. Leve o halter atrás da cabeça e volte usando costas e peito.','Pullover na polia com corda'],
+'Pullover na polia com corda':['Costas','Tronco inclinado à frente, braços quase esticados. Leve a corda até as coxas usando as costas.','Pullover com halter'],
+'Puxada alta frontal':['Costas,Bíceps','Peito alto, puxe até a parte de cima do peito levando os cotovelos para baixo.','Barra fixa assistida (graviton)'],
+'Puxada alta aberta':['Costas,Bíceps','Pegada aberta, desça a barra à frente até o peito com controle.','Puxada alta frontal'],
+'Puxada alta neutra':['Costas,Bíceps','Triângulo, puxe em direção ao peito sem inclinar demais o tronco.','Remada unilateral com halter'],
+'Barra fixa':['Costas,Bíceps','Pegada pronada, suba até o queixo passar a barra, desça controlando.','Barra fixa assistida (graviton)'],
+'Barra fixa assistida (graviton)':['Costas,Bíceps','Joelhos no apoio, suba até o queixo na barra e desça devagar.','Puxada alta frontal'],
+'Remada baixa':['Costas,Bíceps','Peito alto, puxe em direção ao umbigo juntando as escápulas. Sem embalar.','Remada articulada apoiada'],
+'Remada curvada com barra':['Costas,Bíceps,Lombar','Tronco inclinado, coluna neutra. Puxe a barra até o umbigo.','Remada cavalinho'],
+'Remada articulada apoiada':['Costas,Bíceps','Peito apoiado, puxe os cotovelos para trás e segure 1s.','Remada baixa'],
+'Remada unilateral com halter':['Costas,Bíceps','Mão e joelho no banco, puxe o halter em direção ao quadril.','Remada baixa'],
+'Remada cavalinho':['Costas,Bíceps','Peito apoiado ou tronco inclinado, puxe a barra até o abdome.','Remada curvada com barra'],
+'Face pull':['Ombros,Costas','Polia na altura do rosto, puxe a corda em direção ao rosto abrindo os cotovelos.','Crucifixo invertido'],
+'Crucifixo invertido':['Ombros,Costas','Tronco estável, abra os braços juntando as escápulas.','Face pull'],
+'Desenvolvimento com halteres':['Ombros,Tríceps','Sentado, costas apoiadas. Empurre acima da cabeça sem arquear a lombar.','Desenvolvimento na máquina'],
+'Desenvolvimento na máquina':['Ombros,Tríceps','Costas apoiadas, abdome firme. Empurre sem arquear a lombar.','Desenvolvimento com halteres'],
+'Elevação lateral':['Ombros','Cotovelos levemente dobrados, suba até a linha do ombro sem balanço.','Elevação lateral na máquina'],
+'Elevação lateral na máquina':['Ombros','Suba até a linha do ombro e desça devagar.','Elevação lateral'],
+'Elevação lateral na polia':['Ombros','Polia baixa, suba o braço até a linha do ombro sem girar o tronco.','Elevação lateral'],
+'Elevação frontal':['Ombros','Braço quase esticado, suba até a altura dos olhos sem balanço.','Elevação frontal na polia'],
+'Rosca direta':['Bíceps','Cotovelos fixos, sem impulsionar o tronco. Desça em 2s.','Rosca na polia'],
+'Rosca alternada':['Bíceps','Alterne os braços girando o punho na subida, sem balanço.','Rosca direta'],
+'Rosca martelo':['Bíceps','Pegada neutra, cotovelos fixos ao lado do corpo.','Rosca martelo na polia'],
+'Rosca Scott':['Bíceps','Braço apoiado no banco, desça até quase esticar e suba sem tirar o cotovelo.','Rosca na polia'],
+'Rosca na polia':['Bíceps','Cotovelos fixos, suba e desça com controle.','Rosca direta'],
+'Tríceps na corda':['Tríceps','Cotovelos colados no corpo, abra a corda no final.','Tríceps na polia (barra)'],
+'Tríceps na polia (barra)':['Tríceps','Cotovelos parados, estenda os braços sem balançar o corpo.','Tríceps na corda'],
+'Tríceps francês':['Tríceps','Cotovelos apontando para frente e estáveis. Desça atrás da cabeça e estenda.','Tríceps francês na polia'],
+'Tríceps testa':['Tríceps','Deitado, desça a barra em direção à testa só dobrando o cotovelo.','Tríceps francês'],
+'Mergulho no banco':['Tríceps,Peito','Mãos no banco, desça até o cotovelo a 90° e suba.','Tríceps na corda'],
+'Agachamento livre':['Quadríceps,Glúteo,Lombar','Pés na largura dos ombros, desça até a coxa paralela com coluna neutra.','Agachamento no Smith'],
+'Agachamento no Smith':['Quadríceps,Glúteo','Pés levemente à frente da barra. Joelhos acompanham os pés.','Hack machine'],
+'Agachamento goblet':['Quadríceps,Glúteo,Core','Halter colado no peito, desça abrindo os joelhos, peito alto.','Agachamento no Smith'],
+'Agachamento búlgaro':['Quadríceps,Glúteo','Pé de trás no banco, desça controlando e suba pelo calcanhar da frente.','Afundo no Smith'],
+'Hack machine':['Quadríceps,Glúteo','Costas apoiadas, desça fundo sem tirar o quadril do encosto.','Leg press 45°'],
+'Leg press 45°':['Quadríceps,Glúteo','Quadril e lombar sempre apoiados. Desça fundo e empurre com o pé inteiro.','Hack machine'],
+'Passada com halteres':['Quadríceps,Glúteo','Passo largo à frente, joelho de trás quase toca o chão. Tronco reto.','Afundo no Smith'],
+'Afundo reverso':['Glúteo,Quadríceps','Passo para trás, tronco levemente inclinado à frente.','Afundo no Smith'],
+'Afundo no Smith':['Quadríceps,Glúteo','Pés afastados, desça o joelho de trás em direção ao chão.','Passada com halteres'],
+'Step-up no banco':['Quadríceps,Glúteo','Pé inteiro no banco, suba empurrando pelo calcanhar.','Afundo reverso'],
+'Cadeira extensora':['Quadríceps','Suba em 1s, segure 1s em cima, desça em 3s.','Extensora com elástico'],
+'Extensora com elástico':['Quadríceps','Elástico preso atrás e na canela. Estique o joelho, segure 1s e volte devagar.','Cadeira extensora'],
+'Cadeira flexora':['Posterior','Controle a volta, sem deixar o peso bater.','Mesa flexora'],
+'Mesa flexora':['Posterior','Quadril colado no banco, dobre os joelhos e volte devagar.','Cadeira flexora'],
+'Stiff com halteres':['Posterior,Glúteo,Lombar','Coluna neutra, joelhos levemente dobrados. Quadril para trás até alongar a parte de trás da coxa.','Stiff com barra'],
+'Stiff com barra':['Posterior,Glúteo,Lombar','Barra colada nas pernas, quadril para trás, coluna neutra.','Stiff com halteres'],
+'Levantamento terra':['Posterior,Glúteo,Lombar,Costas','Barra colada nas canelas, coluna neutra, empurre o chão com as pernas.','Levantamento terra com kettlebell'],
+'Elevação pélvica':['Glúteo,Posterior','Costas no banco, queixo para baixo. Suba até alinhar tronco e coxas e segure 1s.','Elevação pélvica na máquina'],
+'Elevação pélvica na máquina':['Glúteo,Posterior','Suba até alinhar tronco e coxas, segure 1s apertando o glúteo.','Ponte de glúteo'],
+'Ponte de glúteo':['Glúteo','Deitado, pés no chão, suba o quadril apertando o glúteo.','Elevação pélvica'],
+'Cadeira abdutora':['Glúteo','Abra com controle, segure 1s e volte devagar.','Abdução na polia'],
+'Cadeira adutora':['Quadríceps','Feche as pernas com controle, sem bater os apoios.','Adução na polia'],
+'Coice na polia':['Glúteo','Tronco estável, leve a perna para trás sem arquear a lombar.','Coice na máquina'],
+'Abdução na polia':['Glúteo','Segure no aparelho, leve a perna para o lado sem inclinar o corpo.','Cadeira abdutora'],
+'Panturrilha em pé':['Panturrilha','Pausa de 1s embaixo, suba o máximo, sem quicar.','Panturrilha no Smith'],
+'Panturrilha sentada':['Panturrilha','Alongue bem embaixo e suba o máximo.','Panturrilha no leg press'],
+'Abdominal na máquina':['Core','Enrole o tronco usando o abdome, sem puxar com os braços.','Abdominal na polia'],
+'Abdominal na polia':['Core','Ajoelhado, enrole o tronco levando os cotovelos aos joelhos.','Abdominal na máquina'],
+'Abdominal infra':['Core','Suba o quadril do banco enrolando a pelve, sem balanço.','Elevação de pernas na barra'],
+'Prancha':['Core','Abdome e glúteo contraídos, corpo em linha reta.','Prancha lateral'],
+'Prancha lateral':['Core','Apoiado no antebraço, quadril alto e alinhado.','Pallof press'],
+'Dead bug':['Core','Lombar colada no chão, estenda braço e perna opostos devagar.','Prancha'],
+'Bird dog':['Core,Lombar','De quatro apoios, estenda braço e perna opostos e segure 2s sem girar o quadril.','Pallof press'],
+'Pallof press':['Core','De lado para a polia, empurre as mãos à frente sem deixar o tronco girar.','Prancha lateral'],
+'Hiperextensão lombar':['Lombar,Glúteo,Posterior','Suba até o tronco alinhar com as pernas. Não passe da linha.','Bom dia com barra leve'],
+'Kettlebell swing':['Glúteo,Posterior,Condicionamento','Quadril para trás e para frente; o quadril joga o kettlebell, não o braço.','Levantamento terra com kettlebell'],
+'Farmer walk':['Core,Condicionamento','Halteres pesados, caminhe com corpo reto e ombros para trás.','Segurar halteres parado'],
+'Battle rope':['Condicionamento,Ombros','Joelhos levemente dobrados, barriga firme, braços alternando.','Bike forte'],
+'Remo ergômetro':['Condicionamento,Costas','Empurre com as pernas primeiro, depois puxe com os braços.','Bike forte'],
+'Empurrar trenó':['Condicionamento,Quadríceps','Corpo inclinado, braços esticados, passos curtos e firmes.','Esteira inclinada forte'],
+'Escada de agilidade':['Condicionamento','Comece devagar, primeiro acertar o padrão e depois acelerar.','Marcha lateral com mini band'],
+'Supino declinado com barra':['Peito,Tríceps','Pés presos no apoio, desça a barra até a parte baixa do peito e empurre.','Supino declinado articulado'],
+'Supino declinado com halteres':['Peito,Tríceps','Banco declinado, desça os halteres até a linha baixa do peito.','Supino declinado com barra'],
+'Supino reto articulado':['Peito,Tríceps,Ombros','Costas apoiadas, empurre sem travar o cotovelo e volte devagar.','Supino reto na máquina'],
+'Supino inclinado com barra':['Peito,Ombros,Tríceps','Banco a 30–45°, barra descendo na parte alta do peito.','Supino inclinado com halteres'],
+'Supino inclinado articulado':['Peito,Ombros,Tríceps','Ombros encaixados, empurre para cima e à frente.','Supino inclinado na máquina'],
+'Supino fechado':['Tríceps,Peito','Pegada na largura dos ombros, cotovelos perto do corpo.','Tríceps na polia (barra)'],
+'Crucifixo com halteres':['Peito','Deitado, braços levemente dobrados, abra até alongar o peito e feche.','Crucifixo na polia'],
+'Crucifixo inclinado com halteres':['Peito,Ombros','Banco a 30°, abra os braços até alongar e feche em arco.','Crossover na polia'],
+'Crossover de cima para baixo':['Peito','Polias altas, puxe para baixo e à frente juntando as mãos perto do quadril.','Crucifixo na polia'],
+'Crossover de baixo para cima':['Peito,Ombros','Polias baixas, suba as mãos até a altura do peito.','Crucifixo inclinado com halteres'],
+'Flexão de braço com joelhos apoiados':['Peito,Tríceps','Joelhos no chão, corpo alinhado, desça o peito e empurre.','Supino reto na máquina'],
+'Pullover na máquina':['Costas','Cotovelos no apoio, leve os braços em arco até o quadril.','Pullover na polia com corda'],
+'Puxada alta supinada':['Costas,Bíceps','Palmas viradas para você, puxe até o peito com cotovelos para baixo.','Puxada alta neutra'],
+'Puxada alta unilateral':['Costas,Bíceps','Um braço por vez, puxe o cotovelo em direção ao quadril.','Puxada alta neutra'],
+'Puxada articulada':['Costas,Bíceps','Peito no apoio, puxe os cotovelos para baixo e para trás.','Puxada alta frontal'],
+'Pulldown com barra':['Costas','Braços quase esticados, leve a barra até as coxas usando as costas.','Pullover na polia com corda'],
+'Remada baixa pegada aberta':['Costas,Ombros','Puxe com cotovelos abertos em direção ao peito.','Remada articulada apoiada'],
+'Remada curvada com halteres':['Costas,Bíceps','Tronco inclinado, coluna neutra, puxe os halteres até o quadril.','Remada unilateral com halter'],
+'Remada curvada supinada':['Costas,Bíceps','Palmas para cima, puxe a barra até o umbigo.','Remada curvada com barra'],
+'Remada na máquina':['Costas,Bíceps','Peito apoiado, puxe juntando as escápulas e segure 1s.','Remada baixa'],
+'Remada serrote':['Costas,Bíceps','Apoio no banco, puxe o halter em direção ao quadril.','Remada unilateral com halter'],
+'Remada alta':['Ombros,Costas','Puxe a barra até a altura do peito com cotovelos acima das mãos.','Elevação lateral'],
+'Remada alta na polia':['Ombros,Costas','Polia baixa, puxe até a altura do peito, cotovelos para cima.','Remada alta'],
+'Encolhimento com halteres':['Costas','Suba os ombros em direção às orelhas, segure 1s e desça.','Encolhimento com barra'],
+'Encolhimento com barra':['Costas','Braços esticados, suba os ombros sem girar.','Encolhimento com halteres'],
+'Crucifixo invertido na máquina':['Ombros,Costas','Peito no apoio, abra os braços juntando as escápulas.','Crucifixo invertido'],
+'Desenvolvimento com barra':['Ombros,Tríceps','Sentado ou em pé, empurre a barra acima da cabeça sem arquear.','Desenvolvimento com halteres'],
+'Desenvolvimento Arnold':['Ombros,Tríceps','Comece com palmas para você e gire ao empurrar para cima.','Desenvolvimento com halteres'],
+'Desenvolvimento no Smith':['Ombros,Tríceps','Banco no Smith, barra descendo até a altura do queixo.','Desenvolvimento na máquina'],
+'Elevação lateral inclinada':['Ombros','Deitado de lado no banco inclinado, suba o braço até a linha do ombro.','Elevação lateral na polia'],
+'Elevação frontal na polia':['Ombros','De costas para a polia baixa, suba o braço até a altura dos olhos.','Elevação frontal'],
+'Elevação frontal com anilha':['Ombros','Segure a anilha com as duas mãos e suba até a altura dos olhos.','Elevação frontal'],
+'Rosca direta com barra W':['Bíceps','Cotovelos fixos, suba sem jogar o tronco.','Rosca direta'],
+'Rosca concentrada':['Bíceps','Sentado, cotovelo apoiado na coxa, suba e desça devagar.','Rosca Scott'],
+'Rosca inclinada com halteres':['Bíceps','Banco inclinado, braços pendurados, suba sem mover o ombro.','Rosca alternada'],
+'Rosca martelo na polia':['Bíceps','Corda na polia baixa, pegada neutra, cotovelos fixos.','Rosca martelo'],
+'Rosca Scott na máquina':['Bíceps','Braço apoiado, suba e desça controlando.','Rosca Scott'],
+'Rosca 21':['Bíceps','7 reps embaixo, 7 em cima e 7 completas sem descanso.','Rosca direta'],
+'Rosca inversa':['Bíceps','Pegada pronada, suba a barra sem mover os cotovelos.','Rosca martelo'],
+'Tríceps coice':['Tríceps','Tronco inclinado, braço colado, estenda o cotovelo para trás.','Tríceps na corda'],
+'Tríceps francês na polia':['Tríceps','De costas para a polia, corda atrás da cabeça, estenda os braços.','Tríceps francês'],
+'Tríceps unilateral na polia':['Tríceps','Um braço por vez, cotovelo parado, estenda até o fim.','Tríceps na corda'],
+'Tríceps na máquina':['Tríceps','Cotovelos no apoio, empurre para baixo até esticar.','Tríceps na polia (barra)'],
+'Paralelas':['Tríceps,Peito','Corpo reto, desça até o cotovelo a 90° e suba.','Mergulho no banco'],
+'Agachamento sumô':['Quadríceps,Glúteo','Pés afastados e virados para fora, desça com o tronco reto.','Agachamento goblet'],
+'Agachamento frontal':['Quadríceps,Core','Barra na frente dos ombros, cotovelos altos, desça com tronco ereto.','Agachamento goblet'],
+'Agachamento hack':['Quadríceps,Glúteo','Costas apoiadas no hack, desça fundo e empurre com o pé inteiro.','Leg press 45°'],
+'Agachamento no banco':['Quadríceps,Glúteo','Sente no banco, encoste de leve e levante sem impulso.','Leg press 45°'],
+'Agachamento isométrico na parede':['Quadríceps','Costas na parede, coxas paralelas ao chão, segure o tempo indicado.','Cadeira extensora'],
+'Belt squat':['Quadríceps,Glúteo','Cinto no quadril, desça fundo com o tronco reto.','Leg press 45°'],
+'Leg press horizontal':['Quadríceps,Glúteo','Costas apoiadas, desça até 90° e empurre.','Leg press 45°'],
+'Leg press unilateral':['Quadríceps,Glúteo','Uma perna por vez, joelho alinhado com o pé.','Agachamento búlgaro'],
+'Sissy squat':['Quadríceps','Segure num apoio, incline o corpo para trás dobrando os joelhos.','Cadeira extensora'],
+'Passada no Smith':['Quadríceps,Glúteo','Pés afastados, desça o joelho de trás em direção ao chão.','Passada com halteres'],
+'Afundo lateral':['Glúteo,Quadríceps','Passo para o lado, desça na perna que andou com o quadril para trás.','Cadeira adutora'],
+'Avanço caminhando':['Quadríceps,Glúteo','Passadas à frente alternando as pernas, tronco reto.','Passada com halteres'],
+'Flexora em pé':['Posterior','Uma perna por vez, dobre o joelho trazendo o calcanhar ao glúteo.','Cadeira flexora'],
+'Flexora nórdica':['Posterior','Joelhos fixos, desça o tronco à frente bem devagar.','Mesa flexora'],
+'Levantamento terra romeno':['Posterior,Glúteo,Lombar','Barra colada nas coxas, quadril para trás, joelhos levemente dobrados.','Stiff com halteres'],
+'Levantamento terra sumô':['Glúteo,Posterior,Quadríceps','Pés afastados, pegada por dentro das pernas, suba empurrando o chão.','Levantamento terra'],
+'Levantamento terra com kettlebell':['Glúteo,Posterior','Kettlebell entre os pés, quadril para trás e suba apertando o glúteo.','Stiff com halteres'],
+'Bom dia com barra':['Posterior,Lombar','Barra nas costas, incline o tronco à frente com quadril para trás.','Stiff com barra'],
+'Good morning':['Posterior,Lombar','Barra nas costas, incline o tronco com coluna neutra.','Stiff com barra'],
+'Pull-through na polia':['Glúteo,Posterior','De costas para a polia, quadril para trás e para frente apertando o glúteo.','Elevação pélvica'],
+'Glúteo na máquina (coice)':['Glúteo','Apoie o peito, empurre a perna para trás sem arquear a lombar.','Coice na polia'],
+'Coice no cabo com caneleira':['Glúteo','Tronco estável, leve a perna para trás e segure 1s.','Glúteo na máquina (coice)'],
+'Abdução deitada com mini band':['Glúteo','Deitado de lado, suba a perna de cima com a band.','Cadeira abdutora'],
+'Abdução em pé na polia':['Glúteo','Caneleira na polia baixa, leve a perna para o lado.','Cadeira abdutora'],
+'Marcha lateral com mini band':['Glúteo','Band nos joelhos ou tornozelos, passos laterais sem juntar os pés.','Abdução em pé na polia'],
+'Ponte de glúteo unilateral':['Glúteo,Posterior','Uma perna no chão, suba o quadril sem deixar girar.','Ponte de glúteo'],
+'Elevação pélvica no Smith':['Glúteo,Posterior','Costas no banco, barra do Smith no quadril, suba até alinhar.','Elevação pélvica'],
+'Adução na polia':['Quadríceps','Caneleira na polia, traga a perna para dentro cruzando a outra.','Cadeira adutora'],
+'Panturrilha no leg press':['Panturrilha','Ponta dos pés na plataforma, desça o calcanhar e empurre.','Panturrilha em pé'],
+'Panturrilha no Smith':['Panturrilha','Ponta dos pés num step, desça e suba o máximo.','Panturrilha em pé'],
+'Panturrilha unilateral com halter':['Panturrilha','Um pé no step, desça o calcanhar e suba segurando o halter.','Panturrilha em pé'],
+'Abdominal supra':['Core','Deitado, tire as escápulas do chão enrolando o tronco.','Abdominal na máquina'],
+'Abdominal remador':['Core','Deitado, suba o tronco e os joelhos ao mesmo tempo.','Abdominal supra'],
+'Abdominal bicicleta':['Core','Cotovelo em direção ao joelho oposto, alternando.','Abdominal supra'],
+'Abdominal oblíquo':['Core','Deitado, gire o tronco levando o ombro ao joelho oposto.','Prancha lateral'],
+'Elevação de pernas na barra':['Core','Pendurado, suba as pernas sem balançar.','Abdominal infra'],
+'Elevação de pernas deitado':['Core','Lombar colada no chão, suba e desça as pernas devagar.','Abdominal infra'],
+'Roda abdominal':['Core','De joelhos, role para frente sem arquear a lombar e volte.','Prancha'],
+'Prancha com toque no ombro':['Core','Prancha alta, toque o ombro oposto sem girar o quadril.','Prancha'],
+'Hollow hold':['Core','Deitado, lombar colada, braços e pernas estendidos no ar.','Dead bug'],
+'Russian twist':['Core','Sentado, tronco inclinado, gire de um lado ao outro.','Abdominal oblíquo'],
+'Superman':['Lombar,Glúteo','Deitado de bruços, suba braços e pernas e segure.','Hiperextensão lombar'],
+'Burpee':['Condicionamento','Agache, mãos no chão, pés para trás, volte e salte.','Polichinelo'],
+'Polichinelo':['Condicionamento','Abra e feche pernas e braços no ritmo.','Corrida estacionária'],
+'Mountain climber':['Condicionamento,Core','Prancha alta, traga os joelhos ao peito alternando.','Prancha'],
+'Corda de pular':['Condicionamento,Panturrilha','Saltos baixos na ponta dos pés, giro pelo punho.','Polichinelo'],
+'Wall ball':['Condicionamento,Quadríceps','Agache com a bola no peito e arremesse no alvo ao subir.','Agachamento goblet'],
+'Slam ball':['Condicionamento,Core','Suba a bola acima da cabeça e arremesse no chão com força.','Battle rope'],
+'Arremesso de medicine ball na parede':['Condicionamento,Peito','Bola no peito, arremesse forte na parede e pegue de volta.','Slam ball'],
+'Box jump':['Condicionamento,Quadríceps','Salte na caixa aterrissando suave, desça andando.','Step-up no banco'],
+'Bike ergométrica':['Condicionamento','Ajuste o banco na altura do quadril, ritmo conforme a ficha.','Elíptico'],
+'Elíptico':['Condicionamento','Postura reta, braços e pernas no ritmo.','Bike ergométrica'],
+'Esteira – caminhada inclinada':['Condicionamento','Inclinação conforme a ficha, sem segurar no corrimão.','Escada (simulador)'],
+'Esteira – corrida':['Condicionamento','Ritmo conforme a ficha, passadas leves.','Bike ergométrica'],
+'Escada (simulador)':['Condicionamento','Postura reta, sem apoiar o peso no corrimão.','Esteira – caminhada inclinada'],
+'Respiração diafragmática':['Mobilidade','Mão na barriga, encha a barriga ao puxar o ar pelo nariz.','Respiração sentado'],
+'Gato-camelo':['Mobilidade','De quatro apoios, arredonde e afunde a coluna devagar.','Inclinação pélvica deitado'],
+'Dobradiça de quadril com bastão':['Mobilidade','Bastão em 3 pontos nas costas, leve o quadril para trás.','Dobradiça com mãos no quadril'],
+'Mobilidade de quadril 90/90':['Mobilidade','Sentado com as pernas a 90°, gire os joelhos de um lado ao outro.','Círculos de quadril em pé'],
+'Mobilidade torácica':['Mobilidade','De lado, joelhos dobrados, abra o braço de cima girando o tronco.','Gato-camelo']
+};
+
+const LIBN = Object.fromEntries(Object.keys(LIB).map(k => [norm(k), k]));
+const REGRAS = [[/supino|voador|peck|crucifixo(?! inv)|crossover|flexao/, 'Peito'], [/pullover|pulldown|pulldwon|puxada|remada|barra fixa|graviton|serrote/, 'Costas'],
+  [/desenvolvimento|elevacao lateral|elevacao frontal|face pull|crucifixo inv|deltoide/, 'Ombros'], [/rosca/, 'Bíceps'], [/triceps|mergulho|paralela/, 'Tríceps'],
+  [/agachamento|leg|hack|passada|afundo|extensora|sissy|step/, 'Quadríceps'], [/flexora|stiff|terra|bom dia/, 'Posterior'], [/pelvica|gluteo|abdutora|coice|abducao|ponte/, 'Glúteo'],
+  [/panturrilha|gemeos/, 'Panturrilha'], [/abdominal|prancha|dead bug|pallof|core|bird/, 'Core'], [/lombar|hiperextensao/, 'Lombar'],
+  [/corrida|bike|esteira|escada|remo|treno|battle|swing|burpee|corda/, 'Condicionamento'], [/mobilidade|alongamento|respiracao/, 'Mobilidade']];
+
+// meus = Map(norm(nome) -> linha da tabela exercicios do personal)
+function libOf(nome, meus) {
+  const c = meus && meus.get(norm(nome)), k = LIBN[norm(nome)], l = k ? LIB[k] : null;
+  if (!c && !l) return null;
+  return { g: (c && c.grupo) || (l ? l[0] : ''), como: (c && c.como) || (l ? l[1] : ''), sub: (c && c.sub) || (l ? l[2] : ''),
+    video: c && /^https:\/\//.test(c.video || '') ? c.video : '', busca: (c && c.busca) || '', foto: c && c.foto_path || '' };
+}
+function gruposOf(e, meus) {
+  const l = libOf(e.nome, meus), g = l && l.g ? l.g.split(',') : [];
+  if (e.grupo) return [e.grupo, ...g.filter(x => x !== e.grupo)];
+  if (g.length) return g;
+  const n = norm(e.nome), r = REGRAS.find(([re]) => re.test(n)); return r ? [r[1]] : [];
+}
+function todosExercicios(meus) {
+  const m = new Map(Object.keys(LIB).map(k => [norm(k), { nome: k, g: LIB[k][0].split(',')[0], meu: false }]));
+  if (meus) meus.forEach(c => m.set(norm(c.nome), { nome: c.nome, g: (c.grupo || (m.get(norm(c.nome)) || {}).g || ''), meu: !LIBN[norm(c.nome)] }));
+  return [...m.values()];
+}
+function buscarExercicios(q, meus) {
+  q = norm(q); if (!q) return [];
+  const ws = q.split(/\s+/), r = [];
+  todosExercicios(meus).forEach(x => { const n = norm(x.nome); if (!ws.every(w => n.includes(w))) return;
+    const sc = (n.startsWith(q) ? 0 : n.split(/[\s()–-]+/).some(p => p.startsWith(ws[0])) ? 1 : 2) + (x.meu ? -0.5 : 0); r.push([sc, x]); });
+  return r.sort((a, b) => a[0] - b[0] || a[1].nome.localeCompare(b[1].nome)).slice(0, 8).map(x => x[1]);
+}
+function linkVideo(nome, meus) {
+  const l = libOf(nome, meus);
+  if (l && l.video) return l.video;
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(l && l.busca ? l.busca : 'como fazer ' + nome + ' execução correta');
+}
+
+// ---------- tempo e volume ----------
+function seg(txt) {
+  const t = norm(txt); if (!t || /sem desc/.test(t)) return 0;
+  const m = t.match(/(\d+)\s*min\s*(\d+)?/); if (m) return (+m[1]) * 60 + (+(m[2] || 0));
+  const s = t.match(/(\d+)\s*s/); if (s) return +s[1];
+  const n = t.match(/^(\d+)$/); return n ? +n[1] : 60;
+}
+function cardioMin(txt) {
+  const t = norm(txt); if (!t) return 0;
+  const m = t.match(/(\d+)\s*min/), k = t.match(/(\d+(?:[.,]\d+)?)\s*km/);
+  if (k && (!m || k.index < m.index)) return Math.round(parseFloat(k[1].replace(',', '.')) * 6);
+  return m ? +m[1] : 0;
+}
+function resumoDia(d) {
+  let series = 0, s = 0;
+  (d.exercicios || []).forEach((e, i) => {
+    const n = parseInt(e.series) || 0; series += n;
+    const exec = /cada|unilateral/i.test((e.reps || '') + ' ' + e.nome) ? 70 : 40;
+    const prox = d.exercicios[i + 1];
+    let r = seg(e.descanso); if (e.metodo === 'Bi-set' && prox && prox.metodo === 'Bi-set' && /sem desc/i.test(e.descanso || '')) r = 0;
+    s += n * exec + Math.max(0, n - 1) * r + (r || 30) + (n ? 30 : 0);
+  });
+  return { series, musc: Math.round(s / 60), cardio: cardioMin(d.cardio) };
+}
+function volume(dias, meus) {
+  const v = {}; (dias || []).forEach(d => (d.exercicios || []).forEach(e => {
+    const n = parseInt(e.series) || 0; if (!n || !e.nome) return;
+    gruposOf(e, meus).forEach((g, i) => v[g] = (v[g] || 0) + (i ? n / 2 : n));
+  })); return v;
+}
+const novoEx = () => ({ nome: '', series: '3', reps: '10-12', descanso: '60s', metodo: 'Normal', grupo: '', como: '', sub: '' });
+const novoDia = n => ({ titulo: 'Treino ' + (n < 7 ? 'ABCDEFG'[n] : n + 1), foco: '', nota: '', cardio: '', exercicios: [novoEx()] });
+
+return { norm, METODOS, GRUPOS, LIB, libOf, gruposOf, todosExercicios, buscarExercicios, linkVideo, cardioMin, resumoDia, volume, novoEx, novoDia };
+})();
+// ===== js/ui.js =====
+const __ui = (() => {
+// Fifitrat – utilidades de tela
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hoje = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const dataLocal = d => { const s = String(d || ''); if (s.length <= 10) return s; const t = new Date(s); return isNaN(t) ? s.slice(0, 10) : new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const fmt = d => d ? dataLocal(d).split('-').reverse().join('/') : '';
+const fmtHora = d => d ? new Date(d).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+const diasDesde = d => d ? Math.floor((new Date(hoje()) - new Date(dataLocal(d))) / 864e5) : 0;
+const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : null; };
+const br = n => n == null ? '' : String(+(+n).toFixed(1)).replace('.', ',');
+
+function statusTreino(criadoEm) {
+  if (!criadoEm) return ['cinza', 'Sem treino'];
+  const r = 90 - diasDesde(criadoEm);
+  return r <= 0 ? ['red', `Venceu há ${-r} dia${-r === 1 ? '' : 's'}`] : r <= 14 ? ['am', `Vence em ${r} dia${r === 1 ? '' : 's'}`] : ['ok', 'Em dia'];
+}
+
+let tT;
+function toast(msg, acao) {
+  const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>` + (acao ? `<button type="button">${esc(acao.texto)}</button>` : '');
+  if (acao) t.querySelector('button').onclick = () => { t.hidden = true; acao.fn(); };
+  t.hidden = false; clearTimeout(tT); tT = setTimeout(() => t.hidden = true, acao ? 6000 : 3500);
+}
+
+// Janela sobre a tela. Retorna { el, fechar }
+function modal(html, { aoFechar } = {}) {
+  const fundo = document.createElement('div'); fundo.className = 'modal';
+  fundo.innerHTML = `<div class="card dlg" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(fundo); document.body.classList.add('travado');
+  const fechar = () => { fundo.remove(); if (!$('.modal')) document.body.classList.remove('travado'); aoFechar && aoFechar(); };
+  fundo.addEventListener('click', e => { if (e.target === fundo || e.target.closest('[data-fechar]')) fechar(); });
+  const f = fundo.querySelector('input,textarea,select'); if (f) setTimeout(() => f.focus(), 50);
+  return { el: fundo, fechar };
+}
+
+function confirmar(texto, botao = 'Confirmar', perigo = false) {
+  return new Promise(res => {
+    const m = modal(`<p style="font-size:17px;margin:0 0 16px">${esc(texto)}</p><div class="row fim"><button data-fechar>Cancelar</button><button class="${perigo ? 'perigo' : 'pri'}" data-ok>${esc(botao)}</button></div>`, { aoFechar: () => res(false) });
+    m.el.querySelector('[data-ok]').onclick = () => { res(true); m.el.remove(); document.body.classList.remove('travado'); };
+  });
+}
+
+async function ocupado(btn, fn) {
+  const t = btn.textContent; btn.disabled = true; btn.textContent = 'Aguarde…';
+  try { return await fn(); } catch (e) { toast(e.message || 'Algo deu errado.'); throw e; } finally { btn.disabled = false; btn.textContent = t; }
+}
+
+// Diminui a foto antes de enviar (economiza internet e espaço)
+function reduzImagem(file, max = 1280) {
+  return new Promise((ok, no) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); c.toBlob(b => b ? ok(b) : no(new Error('Não consegui ler a foto.')), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => no(new Error('Não consegui ler a foto.')); img.src = u;
+  });
+}
+
+async function copiar(txt, msg = 'Copiado') {
+  try { await navigator.clipboard.writeText(txt); toast(msg); }
+  catch (e) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); toast(msg); } catch (x) { toast('Não consegui copiar'); } t.remove(); }
+}
+
+// Gráfico de linha simples (peso ao longo do tempo)
+function grafico(pontos, unidade = '') {
+  if (pontos.length < 2) return '<p class="dica">O gráfico aparece a partir de 2 registros.</p>';
+  const W = 600, H = 200, p = 28, xs = pontos.map(x => new Date(x.data).getTime()), ys = pontos.map(x => x.v);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1, y0 = Math.min(...ys) - 1, y1 = Math.max(...ys) + 1;
+  const X = t => p + (W - 2 * p) * ((t - x0) / ((x1 - x0) || 1)), Y = v => H - p - (H - 2 * p) * ((v - y0) / ((y1 - y0) || 1));
+  const d = pontos.map((q, i) => `${i ? 'L' : 'M'}${X(xs[i]).toFixed(1)},${Y(q.v).toFixed(1)}`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="graf" role="img" aria-label="Gráfico">
+    <path d="${d}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/>
+    ${pontos.map((q, i) => `<circle cx="${X(xs[i]).toFixed(1)}" cy="${Y(q.v).toFixed(1)}" r="4.5" fill="var(--acc)"/>`).join('')}
+    <text x="${p}" y="16" class="gt">${esc(br(y1 - 1))}${unidade}</text><text x="${p}" y="${H - 6}" class="gt">${esc(fmt(pontos[0].data))}</text>
+    <text x="${W - p}" y="${H - 6}" class="gt" text-anchor="end">${esc(fmt(pontos[pontos.length - 1].data))}</text>
+    <text x="${W - p}" y="16" class="gt" text-anchor="end">último: ${esc(br(ys[ys.length - 1]))}${unidade}</text></svg>`;
+}
+
+return { $, $$, esc, hoje, fmt, fmtHora, diasDesde, num, br, statusTreino, toast, modal, confirmar, ocupado, reduzImagem, copiar, grafico };
+})();
+// ===== js/api-demo.js =====
+const __demo = (() => {
+// Fifitrat – modo demonstração: mesmas funções do api.js, com dados guardados só neste aparelho.
+// Use abrindo o app com ?demo no endereço. Logins: personal@demo.com / aluno@demo.com, senha 123456.
+const K = 'fifitrat-demo-v1';
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+const hoje = (d = 0) => { const t = new Date(Date.now() - d * 864e5); return new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+
+function semente() {
+  const P = 'prof-demo', U = 'user-aluno-demo', A = 'aluno-demo';
+  const ex = (nome, series, reps, descanso, como, sub, metodo = 'Normal') => ({ nome, series, reps, descanso, metodo, grupo: '', como, sub });
+  const dados = { dias: [
+    { titulo: 'Treino A', foco: 'Corpo todo', nota: 'Desça o peso em 3 segundos nos 3 primeiros exercícios.', cardio: 'Esteira inclinada · 20 min em Z2', exercicios: [
+      ex('Leg press 45°', '3', '10-12', '90s', 'Quadril e lombar sempre apoiados. Desça fundo e empurre com o pé inteiro.', 'Hack machine'),
+      ex('Supino reto na máquina', '3', '10-12', '90s', 'Ombros encaixados no banco. Empurre sem travar o cotovelo e volte devagar.', 'Supino reto com halteres'),
+      ex('Puxada alta frontal', '3', '10-12', '90s', 'Peito alto, puxe até a parte de cima do peito levando os cotovelos para baixo.', 'Barra fixa assistida (graviton)'),
+      ex('Cadeira flexora', '3', '12', '60s', 'Controle a volta, sem deixar o peso bater.', 'Mesa flexora'),
+      ex('Prancha', '3', '30s', '30s', 'Abdome e glúteo contraídos, corpo em linha reta.', 'Dead bug') ] },
+    { titulo: 'Treino B', foco: 'Corpo todo', nota: '', cardio: 'Bike · 20 min em Z2', exercicios: [
+      ex('Agachamento goblet', '3', '10', '90s', 'Halter colado no peito, desça abrindo os joelhos, peito alto.', 'Agachamento no Smith'),
+      ex('Remada unilateral com halter', '3', '10 cada lado', '60s', 'Mão e joelho no banco, puxe o halter em direção ao quadril.', 'Remada baixa'),
+      ex('Elevação lateral', '3', '12-15', '45s', 'Cotovelos levemente dobrados, suba até a linha do ombro sem balanço.', 'Elevação lateral na máquina'),
+      ex('Stiff com halteres', '3', '10', '90s', 'Coluna neutra, joelhos levemente dobrados. Quadril para trás.', 'Pull-through na polia') ] } ],
+    progressao: 'Semana 1: RIR 3, aprender o movimento.\nSemana 2: RIR 2, subir carga se bater o topo das reps.\nSemana 3: RIR 1-2.\nSemana 4: RIR 1, +1 série no 1º exercício.',
+    alertas: 'Nunca prenda a respiração.\nDor articular: pare e avise o professor.' };
+  return {
+    users: { 'personal@demo.com': { id: P, senha: '123456' }, 'aluno@demo.com': { id: U, senha: '123456' } },
+    sessao: null,
+    professores: [{ id: P, nome: 'Carlos (demo)' }],
+    alunos: [
+      { id: A, professor_id: P, user_id: U, nome: 'Gabriel (demo)', email: 'aluno@demo.com', idade: '26', sexo: 'Masculino', objetivo: 'Perder gordura e definir', nivel: 'Iniciante', freq: '3x por semana', tempo: '90', limitacoes: '', obs: '', ativo: true, created_at: hoje(40) },
+      { id: 'aluno-demo-2', professor_id: P, user_id: null, nome: 'Ana (demo)', email: 'ana@demo.com', idade: '20', sexo: 'Feminino', objetivo: 'Hipertrofia', nivel: 'Iniciante', freq: '5x por semana', tempo: '90', limitacoes: 'Dor no punho', obs: '', ativo: true, created_at: hoje(100) } ],
+    treinos: [
+      { id: 'treino-demo', aluno_id: A, criado_em: hoje(40), dados, ativo: true, created_at: hoje(40) },
+      { id: 'treino-demo-2', aluno_id: 'aluno-demo-2', criado_em: hoje(95), dados: { dias: [], progressao: '', alertas: '' }, ativo: true, created_at: hoje(95) } ],
+    sessoes: [
+      { id: uid(), aluno_id: A, treino_id: 'treino-demo', dia: 'Treino A', iniciado_em: hoje(6) + 'T18:00:00', finalizado_em: hoje(6) + 'T19:10:00', fez_cardio: true, exercicios_feitos: 5, exercicios_total: 5, obs: '' },
+      { id: uid(), aluno_id: A, treino_id: 'treino-demo', dia: 'Treino B', iniciado_em: hoje(3) + 'T18:00:00', finalizado_em: hoje(3) + 'T19:05:00', fez_cardio: false, exercicios_feitos: 4, exercicios_total: 4, obs: 'Cansado' } ],
+    medidas: [
+      { id: uid(), aluno_id: A, data: hoje(35), peso: 92, altura: 180, cintura: 98, por: 'professor', created_at: hoje(35) },
+      { id: uid(), aluno_id: A, data: hoje(7), peso: 90.4, altura: 180, cintura: 96, por: 'aluno', created_at: hoje(7) } ],
+    fotos: [], exercicios: [], arquivos: {},
+  };
+}
+let D; try { D = JSON.parse(localStorage.getItem(K)) || semente(); } catch (e) { D = semente(); }
+const salvar = () => { try { const c = { ...D, arquivos: {} }; localStorage.setItem(K, JSON.stringify(c)); } catch (e) {} };
+const espera = () => new Promise(r => setTimeout(r, 120));
+const copia = o => JSON.parse(JSON.stringify(o));
+const eu = () => D.sessao && D.sessao.user;
+const blobs = {};
+
+function criarApiDemo() {
+  let ouvinte = null;
+  return {
+    demo: true,
+    reiniciarDemo() { D = semente(); salvar(); },
+    async sessao() { return D.sessao; },
+    onAuth(cb) { ouvinte = cb; },
+    async entrar(email, senha) { await espera(); const u = D.users[email.trim().toLowerCase()];
+      if (!u || u.senha !== senha) throw new Error('E-mail ou senha incorretos.');
+      D.sessao = { user: { id: u.id, email } }; salvar(); ouvinte && ouvinte('SIGNED_IN', D.sessao); },
+    async cadastrarProfessor(nome, email, senha) { await espera(); email = email.trim().toLowerCase();
+      if (D.users[email]) throw new Error('Este e-mail já tem cadastro.'); if (senha.length < 6) throw new Error('A senha precisa ter pelo menos 6 caracteres.');
+      const id = uid(); D.users[email] = { id, senha }; D.professores.push({ id, nome }); D.sessao = { user: { id, email } }; salvar(); ouvinte && ouvinte('SIGNED_IN', D.sessao); return { confirmar: false }; },
+    async sair() { D.sessao = null; salvar(); ouvinte && ouvinte('SIGNED_OUT', null); },
+    async trocarSenha(nova) { const e = Object.entries(D.users).find(([, u]) => u.id === eu().id); if (e) e[1].senha = nova; salvar(); },
+    async esqueciSenha() { await espera(); },
+    async quemSou() { await espera(); const u = eu(); if (!u) return null;
+      const a = D.alunos.find(x => x.user_id === u.id);
+      if (a) return { papel: 'aluno', user: u, aluno: copia(a), professorNome: (D.professores.find(p => p.id === a.professor_id) || {}).nome || '' };
+      let p = D.professores.find(x => x.id === u.id); if (!p) { p = { id: u.id, nome: '' }; D.professores.push(p); salvar(); }
+      return { papel: 'professor', user: u, professor: copia(p) }; },
+    async salvarProfessor(id, nome) { const p = D.professores.find(x => x.id === id); p.nome = nome; salvar(); return copia(p); },
+    async listarAlunos() { await espera(); return copia(D.alunos.filter(a => a.professor_id === eu().id).map(a => ({ ...a, treinos: D.treinos.filter(t => t.aluno_id === a.id).map(({ id, criado_em, ativo }) => ({ id, criado_em, ativo })) })).sort((x, y) => x.nome.localeCompare(y.nome))); },
+    async criarAluno(dados, email, senha) { await espera(); email = email.trim().toLowerCase();
+      if (D.users[email]) throw new Error('Este e-mail já tem cadastro.'); if (senha.length < 6) throw new Error('A senha precisa ter pelo menos 6 caracteres.');
+      const user_id = uid(); D.users[email] = { id: user_id, senha };
+      const a = { id: uid(), ...dados, email, user_id, professor_id: eu().id, ativo: true, created_at: hoje() }; D.alunos.push(a); salvar(); return copia(a); },
+    async salvarAluno(id, dados) { const a = D.alunos.find(x => x.id === id); Object.assign(a, dados); salvar(); return copia(a); },
+    async excluirAluno(id) { D.alunos = D.alunos.filter(x => x.id !== id); D.treinos = D.treinos.filter(t => t.aluno_id !== id); salvar(); },
+    async treinoAtivo(alunoId) { await espera(); const t = D.treinos.filter(t => t.aluno_id === alunoId && t.ativo).sort((a, b) => b.created_at.localeCompare(a.created_at))[0]; return t ? copia(t) : null; },
+    async ciclos(alunoId) { return copia(D.treinos.filter(t => t.aluno_id === alunoId).sort((a, b) => b.created_at.localeCompare(a.created_at))); },
+    async salvarTreino(id, dados, criadoEm) { const t = D.treinos.find(x => x.id === id); t.dados = copia(dados); if (criadoEm) t.criado_em = criadoEm; salvar(); return copia(t); },
+    async novoCiclo(alunoId, dados) { D.treinos.forEach(t => { if (t.aluno_id === alunoId) t.ativo = false; });
+      const t = { id: uid(), aluno_id: alunoId, criado_em: hoje(), dados: copia(dados), ativo: true, created_at: new Date().toISOString() }; D.treinos.push(t); salvar(); return copia(t); },
+    async sessoes(alunoId) { await espera(); return copia(D.sessoes.filter(s => s.aluno_id === alunoId).sort((a, b) => b.iniciado_em.localeCompare(a.iniciado_em))); },
+    async iniciarSessao(alunoId, treinoId, dia, total) { const s = { id: uid(), aluno_id: alunoId, treino_id: treinoId, dia, iniciado_em: new Date().toISOString(), finalizado_em: null, fez_cardio: null, exercicios_feitos: null, exercicios_total: total, obs: '' }; D.sessoes.push(s); salvar(); return copia(s); },
+    async finalizarSessao(id, campos) { const s = D.sessoes.find(x => x.id === id); Object.assign(s, campos, { finalizado_em: new Date().toISOString() }); salvar(); return copia(s); },
+    async cancelarSessao(id) { D.sessoes = D.sessoes.filter(x => x.id !== id); salvar(); },
+    async medidas(alunoId) { await espera(); return copia(D.medidas.filter(m => m.aluno_id === alunoId).sort((a, b) => b.data.localeCompare(a.data) || (b.created_at || '').localeCompare(a.created_at || ''))); },
+    async addMedida(m) { const n = { id: uid(), created_at: new Date().toISOString(), ...m }; D.medidas.push(n); salvar(); return copia(n); },
+    async delMedida(id) { D.medidas = D.medidas.filter(x => x.id !== id); salvar(); },
+    async fotos(alunoId) { await espera(); return copia(D.fotos.filter(f => f.aluno_id === alunoId && blobs[f.path]).sort((a, b) => b.data.localeCompare(a.data))); },
+    async enviarFoto(alunoId, blob, legenda, data) { const path = `alunos/${alunoId}/${Date.now()}.jpg`; blobs[path] = URL.createObjectURL(blob);
+      const f = { id: uid(), aluno_id: alunoId, path, legenda, data, created_at: new Date().toISOString() }; D.fotos.push(f); salvar(); return copia(f); },
+    async delFoto(f) { D.fotos = D.fotos.filter(x => x.id !== f.id); salvar(); },
+    async urls(paths) { return Object.fromEntries(paths.filter(p => blobs[p]).map(p => [p, blobs[p]])); },
+    async exercicios(professorId) { return copia(D.exercicios.filter(e => e.professor_id === professorId)); },
+    async salvarExercicio(ex) { let e = ex.id ? D.exercicios.find(x => x.id === ex.id) : D.exercicios.find(x => x.professor_id === ex.professor_id && x.nome === ex.nome);
+      if (e) Object.assign(e, ex); else { e = { id: uid(), ...ex }; D.exercicios.push(e); } salvar(); return copia(e); },
+    async delExercicio(id) { D.exercicios = D.exercicios.filter(x => x.id !== id); salvar(); },
+    async enviarFotoExercicio(professorId, blob) { const path = `exercicios/${professorId}/${Date.now()}.jpg`; blobs[path] = URL.createObjectURL(blob); return path; },
+  };
+}
+
+return { criarApiDemo };
+})();
+// ===== js/pdf.js =====
+const __pdf = (() => {
+// Fifitrat – gera o PDF da ficha do aluno
+const { norm, linkVideo, resumoDia } = __lib;
+const { fmt, toast } = __ui;
+
+function carregar(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Sem internet para gerar o PDF.')); document.head.appendChild(s); }); }
+const txt = s => String(s || '').replace(/→/g, '->').replace(/[–—]/g, '-').replace(/[^\x00-\xFF]/g, '');
+
+async function gerarPDF({ aluno: a, treino: T, meus, fotoUrl, professor }) {
+  await carregar('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  await carregar('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+  const D = T.dados, { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+  const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), NAVY = [27, 42, 65], TEAL = [14, 159, 138];
+
+  // fotos dos exercícios
+  const fotos = {};
+  const nomes = [...new Set(D.dias.flatMap(d => d.exercicios.map(e => norm(e.nome))))];
+  await Promise.all(nomes.map(async k => { const c = meus.get(k), u = c && c.foto_path && fotoUrl[c.foto_path]; if (!u) return;
+    try { const b = await (await fetch(u)).blob(); const d = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+      const im = await new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = x; i.src = d; }); fotos[k] = { d, w: im.width, h: im.height }; } catch (e) {} }));
+  const temFoto = Object.keys(fotos).length > 0;
+
+  const faixa = (t, s, r) => { doc.setFillColor(...NAVY); doc.rect(36, 30, W - 72, 56, 'F'); doc.setFillColor(...TEAL); doc.rect(36, 30, 6, 56, 'F');
+    doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text(txt(t).toUpperCase(), 52, 56);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(159, 227, 214); doc.text(txt(s), 52, 74);
+    if (r) { doc.setTextColor(255); doc.text(txt(r), W - 48, 62, { align: 'right' }); } };
+
+  faixa('Treino ' + a.nome, [a.objetivo, a.nivel].filter(Boolean).join(' - '), 'Montado em ' + fmt(T.criado_em) + (professor && professor.nome ? ' | Personal ' + professor.nome : ''));
+  const info = [['Idade', a.idade], ['Sexo', a.sexo], ['Objetivo', a.objetivo], ['Nível', a.nivel], ['Frequência', a.freq], ['Limitações', a.limitacoes]].filter(r => r[1]);
+  let y = 100;
+  if (info.length) { doc.autoTable({ startY: y, body: info.map(r => r.map(txt)), theme: 'grid', styles: { fontSize: 10 }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 110, fillColor: [227, 245, 241] } } }); y = doc.lastAutoTable.finalY + 14; }
+  doc.autoTable({ startY: y, head: [['Sua semana', 'Foco', 'Volume', 'Tempo']], body: D.dias.map(d => { const r = resumoDia(d); return [txt(d.titulo), txt(d.foco), r.series + ' séries', '~' + (r.musc + r.cardio) + ' min']; }), theme: 'grid', headStyles: { fillColor: NAVY }, styles: { fontSize: 10 } });
+  doc.autoTable({ startY: doc.lastAutoTable.finalY + 14, head: [['Como ler a ficha', '']], theme: 'grid', headStyles: { fillColor: NAVY }, styles: { fontSize: 9.5 }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 110 } },
+    body: [['Séries x Reps', '3x10 = 3 séries de 10 repetições'], ['Descanso', 'Tempo parado entre as séries. Use o cronômetro.'], ['Bi-set', 'Dois exercícios seguidos sem descanso; descansa depois do segundo (linhas verdes).'],
+      ['Drop-set', 'Na última série, ao terminar, reduza 20-30% da carga e continue.'], ['Rest-pause', 'Na última série, descanse 15s e faça mais reps; repita 1 vez.'], ['Vídeo', 'Toque em "ver vídeo" para ver como fazer o exercício.']] });
+
+  D.dias.forEach(d => {
+    doc.addPage(); const r = resumoDia(d); faixa(d.titulo, d.foco, `${r.series} séries | ~${r.musc + r.cardio} min`);
+    let y = 100; if (d.nota) { doc.setTextColor(30); doc.setFontSize(10); doc.text(txt(d.nota), 40, y + 4, { maxWidth: W - 80 }); y += 18; }
+    const off = temFoto ? 1 : 0;
+    const rows = d.exercicios.map((e, i) => [String(i + 1), ...(temFoto ? [''] : []), txt((e.metodo === 'Bi-set' ? 'BI-SET: ' : '') + e.nome), txt(e.series + 'x' + e.reps), txt(e.descanso),
+      txt(e.como + (e.metodo && e.metodo !== 'Normal' && e.metodo !== 'Bi-set' ? ' [' + e.metodo + ']' : '')), txt(e.sub), e.nome ? 'ver vídeo' : '']);
+    const cs = { 0: { cellWidth: 22, halign: 'center' }, [1 + off]: { cellWidth: 140, fontStyle: 'bold' }, [2 + off]: { cellWidth: 70 }, [3 + off]: { cellWidth: 64 }, [5 + off]: { cellWidth: 110 }, [6 + off]: { cellWidth: 52, textColor: [26, 86, 219] } };
+    if (temFoto) cs[1] = { cellWidth: 66 };
+    doc.autoTable({ startY: y, head: [['#', ...(temFoto ? ['Foto'] : []), 'Exercício', 'Séries x Reps', 'Descanso', 'Como fazer', 'Substituição', 'Vídeo']], body: rows, theme: 'grid',
+      headStyles: { fillColor: NAVY }, styles: { fontSize: 9, cellPadding: 4, valign: 'top' }, columnStyles: cs,
+      didParseCell: c => { if (c.section !== 'body') return; const ex = d.exercicios[c.row.index];
+        if (ex.metodo === 'Bi-set') c.cell.styles.fillColor = [227, 245, 241]; if (temFoto && fotos[norm(ex.nome)]) c.cell.styles.minCellHeight = 64; },
+      didDrawCell: c => { if (c.section !== 'body') return; const ex = d.exercicios[c.row.index];
+        if (c.column.index === 6 + off && ex.nome) doc.link(c.cell.x, c.cell.y, c.cell.width, c.cell.height, { url: linkVideo(ex.nome, meus) });
+        const f = temFoto && c.column.index === 1 && fotos[norm(ex.nome)];
+        if (f) { const k = Math.min(58 / f.w, 58 / f.h), w = f.w * k, h = f.h * k; doc.addImage(f.d, 'JPEG', c.cell.x + (c.cell.width - w) / 2, c.cell.y + 3, w, h); } } });
+    if (d.cardio) doc.autoTable({ startY: doc.lastAutoTable.finalY + 10, body: [['CARDIO APÓS A MUSCULAÇÃO: ' + txt(d.cardio)]], theme: 'plain', styles: { fontSize: 10, fillColor: [227, 245, 241], cellPadding: 8 } });
+  });
+  if (D.progressao || D.alertas) {
+    doc.addPage(); faixa('Progressão e cuidados', 'Como evoluir nas próximas semanas', 'Anote as cargas de todo treino');
+    const linhas = t => String(t || '').split('\n').filter(Boolean).map(l => [txt(l)]);
+    doc.autoTable({ startY: 100, head: [['Progressão']], body: linhas(D.progressao), theme: 'grid', headStyles: { fillColor: NAVY }, styles: { fontSize: 10 } });
+    doc.autoTable({ startY: doc.lastAutoTable.finalY + 14, head: [['Atenção']], body: linhas(D.alertas), theme: 'grid', headStyles: { fillColor: NAVY }, styles: { fontSize: 10 } });
+  }
+  const n = doc.getNumberOfPages();
+  for (let p = 1; p <= n; p++) { doc.setPage(p); doc.setFontSize(8); doc.setTextColor(140); doc.text(txt('Fifitrat - Treino ' + a.nome), 36, H - 18); doc.text(`Página ${p}/${n}`, W - 36, H - 18, { align: 'right' }); }
+  doc.save('Treino_' + (a.nome || 'aluno').normalize('NFD').replace(/[^\w]+/g, '_') + '.pdf');
+  toast('PDF gerado.');
+}
+
+return { gerarPDF };
+})();
+// ===== js/prof.js =====
+const __prof = (() => {
+// Fifitrat – área do personal
+const { $, $$, esc, hoje, fmt, fmtHora, diasDesde, num, br, statusTreino, toast, modal, confirmar, ocupado, reduzImagem, copiar, grafico } = __ui;
+const { norm, METODOS, GRUPOS, libOf, gruposOf, buscarExercicios, linkVideo, resumoDia, volume, novoEx, novoDia } = __lib;
+
+function iniciarProfessor(ctx) {
+  const { api, eu } = ctx, P = eu.professor;
+  let alunos = [], meus = new Map(), fotoUrl = {}, sujo = false;
+  const app = $('#app');
+
+  // ---------- dados gerais ----------
+  async function carregarMeus() {
+    const l = await api.exercicios(P.id); meus = new Map(l.map(x => [norm(x.nome), x]));
+    fotoUrl = await api.urls(l.map(x => x.foto_path).filter(Boolean)).catch(() => ({}));
+  }
+  const fotoDe = nome => { const c = meus.get(norm(nome)); return c && c.foto_path ? fotoUrl[c.foto_path] : null; };
+  const criadoAtivo = a => { const t = (a.treinos || []).find(x => x.ativo); return t ? t.criado_em : null; };
+
+  function moldura(titulo, sub, corpo, aba) {
+    app.innerHTML = `
+      <header class="topo"><h1>${esc(titulo)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1><button id="bConta" aria-label="Minha conta">Conta</button></header>
+      <main class="wrap" id="main">${corpo}</main>
+      <nav class="nav"><button data-nav="alunos" class="${aba === 'alunos' ? 'on' : ''}"><b>👥</b>Alunos</button><button data-nav="exercicios" class="${aba === 'exercicios' ? 'on' : ''}"><b>🏋️</b>Exercícios</button></nav>`;
+    $('#bConta').onclick = () => ctx.conta(eu);
+    $$('[data-nav]').forEach(b => b.onclick = async () => { if (!(await podeSair())) return; b.dataset.nav === 'alunos' ? telaAlunos() : telaExercicios(); });
+  }
+  async function podeSair() { if (!sujo) return true; const ok = await confirmar('Você tem alterações no treino que não foram salvas. Sair mesmo assim?', 'Sair sem salvar', true); if (ok) sujo = false; return ok; }
+  window.addEventListener('beforeunload', e => { if (sujo) e.preventDefault(); });
+
+  // ================= LISTA DE ALUNOS =================
+  async function telaAlunos() {
+    moldura('Fifitrat', P.nome ? 'Personal ' + P.nome : 'Área do personal', '<p class="vazio">Carregando alunos…</p>', 'alunos');
+    try { alunos = await api.listarAlunos(); } catch (e) { $('#main').innerHTML = `<p class="vazio">${esc(e.message)}</p>`; return; }
+    const venc = alunos.filter(a => criadoAtivo(a) && diasDesde(criadoAtivo(a)) >= 90);
+    $('#main').innerHTML = `
+      ${!P.nome ? `<div class="card"><label>Como seus alunos vão te chamar?<input id="nomeP" placeholder="Seu nome"></label><button class="pri" style="margin-top:8px" id="bNomeP">Salvar</button></div>` : ''}
+      ${venc.length ? `<div class="aviso">${venc.length === 1 ? '1 aluno está' : venc.length + ' alunos estão'} com treino de 3 meses ou mais: ${venc.map(a => esc(a.nome)).join(', ')}.</div>` : ''}
+      <div class="row entre" style="margin-bottom:10px"><h2>Meus alunos <small class="dica">${alunos.length}</small></h2><button class="pri" id="bNovo">+ Novo aluno</button></div>
+      <input id="busca" placeholder="Buscar aluno" aria-label="Buscar aluno" style="margin-bottom:10px">
+      <div class="lista" id="lista"></div>
+      <p class="dica">O treino vence com 3 meses (90 dias). Verde: em dia · Amarelo: vence em até 14 dias · Vermelho: venceu.</p>`;
+    const desenha = () => {
+      const q = norm($('#busca').value);
+      const l = alunos.filter(a => norm(a.nome).includes(q)).sort((x, y) => (criadoAtivo(x) ? diasDesde(criadoAtivo(x)) : -1) < (criadoAtivo(y) ? diasDesde(criadoAtivo(y)) : -1) ? 1 : -1);
+      $('#lista').innerHTML = l.map(a => { const c = criadoAtivo(a), [cl, tx] = statusTreino(c);
+        return `<button class="item" data-al="${esc(a.id)}"><b>${esc(a.nome)}</b><span class="chip ${cl}">${tx}</span><small>${c ? `Treino de ${fmt(c)} · ${diasDesde(c)} dias` : 'Sem treino ainda'}${a.objetivo ? ' · ' + esc(a.objetivo) : ''}</small></button>`; }).join('')
+        || `<p class="vazio">${alunos.length ? 'Nenhum aluno com esse nome.' : 'Você ainda não tem alunos. Toque em “+ Novo aluno”.'}</p>`;
+    };
+    desenha(); $('#busca').oninput = desenha;
+    $('#lista').onclick = e => { const b = e.target.closest('[data-al]'); if (b) telaAluno(b.dataset.al); };
+    $('#bNovo').onclick = novoAluno;
+    if ($('#bNomeP')) $('#bNomeP').onclick = async () => { const n = $('#nomeP').value.trim(); if (!n) return; Object.assign(P, await api.salvarProfessor(P.id, n)); telaAlunos(); };
+  }
+
+  function senhaSugerida() { const s = 'abcdefghjkmnpqrstuvwxyz23456789'; let r = ''; for (let i = 0; i < 8; i++) r += s[Math.floor(Math.random() * s.length)]; return r; }
+
+  function novoAluno() {
+    const m = modal(`<h2>Novo aluno</h2><p class="dica">Você cria o acesso e passa para o aluno. Ele pode trocar a senha depois.</p>
+      <form id="fNovo">
+        <label style="margin-top:12px">Nome<input name="nome" required></label>
+        <div class="g2" style="margin-top:10px"><label>E-mail do aluno<input name="email" type="email" required inputmode="email" autocomplete="off"></label><label>Senha inicial<input name="senha" required minlength="6" value="${senhaSugerida()}" autocomplete="off"></label></div>
+        <div class="grid" style="margin-top:10px">
+          <label>Idade<input name="idade" inputmode="numeric"></label>
+          <label>Sexo<select name="sexo"><option></option><option>Masculino</option><option>Feminino</option></select></label>
+          <label>Objetivo<input name="objetivo"></label>
+          <label>Nível<select name="nivel"><option></option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></label>
+        </div>
+        <div class="row fim" style="margin-top:14px"><button type="button" data-fechar>Cancelar</button><button class="pri" id="bCriar">Criar aluno</button></div>
+      </form>`);
+    $('#fNovo', m.el).onsubmit = async e => {
+      e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const { email, senha, ...dados } = f;
+      try {
+        const a = await ocupado($('#bCriar', m.el), () => api.criarAluno(dados, email, senha));
+        alunos = []; m.fechar(); mostrarAcesso(a, email, senha);
+      } catch (x) {}
+    };
+  }
+
+  function mostrarAcesso(a, email, senha) {
+    const link = location.origin + location.pathname.replace(/index\.html$/, '');
+    const txt = `Olá, ${a.nome}! Seu treino agora fica no app Fifitrat.\n\nAcesse: ${link}\nE-mail: ${email}\nSenha: ${senha}\n\nNo celular, abra o link e toque em "Adicionar à tela inicial" para instalar o app.`;
+    const m = modal(`<h2>Acesso criado ✅</h2><p class="dica">Mande isto para ${esc(a.nome)}:</p>
+      <pre style="white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:10px;font:15px/1.5 Barlow,sans-serif">${esc(txt)}</pre>
+      <div class="row fim"><button id="bCop" class="pri">Copiar mensagem</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Abrir no WhatsApp</a><button data-fechar>Fechar</button></div>`,
+      { aoFechar: () => telaAluno(a.id) });
+    $('#bCop', m.el).onclick = () => copiar(txt, 'Mensagem copiada');
+  }
+
+  // ================= ALUNO =================
+  async function telaAluno(id, aba = 'treino') {
+    if (!alunos.length) alunos = await api.listarAlunos().catch(() => []);
+    const a = alunos.find(x => x.id === id); if (!a) return telaAlunos();
+    moldura(a.nome, [a.objetivo, a.nivel].filter(Boolean).join(' · '), `
+      <button class="voltar" id="bVoltar">← Alunos</button>
+      <div class="abas" id="abasA">${[['treino', 'Treino'], ['dados', 'Dados'], ['evolucao', 'Evolução'], ['checkins', 'Check-ins']].map(([k, t]) => `<button data-a="${k}" class="${k === aba ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div id="conteudo"><p class="vazio">Carregando…</p></div>`, 'alunos');
+    $('#bVoltar').onclick = async () => { if (await podeSair()) telaAlunos(); };
+    $('#abasA').onclick = async e => { const b = e.target.closest('[data-a]'); if (!b || b.dataset.a === aba) return; if (!(await podeSair())) return; telaAluno(id, b.dataset.a); };
+    const c = $('#conteudo');
+    try {
+      if (aba === 'treino') await abaTreino(a, c);
+      if (aba === 'dados') abaDados(a, c);
+      if (aba === 'evolucao') await abaEvolucao(a, c);
+      if (aba === 'checkins') await abaCheckins(a, c);
+    } catch (e) { console.error(e); c.innerHTML = `<p class="vazio">${esc(e.message)}</p>`; }
+  }
+
+  // ---------- TREINO (editor) ----------
+  async function abaTreino(a, c) {
+    let [T] = await Promise.all([api.treinoAtivo(a.id), carregarMeus()]);
+    if (!T) {
+      c.innerHTML = `<div class="card"><h3>${esc(a.nome)} ainda não tem treino</h3><p class="dica">Monte do zero ou cole a base que o Claude montar no chat.</p>
+        <div class="row" style="margin-top:12px"><button class="pri" id="bZero">Montar do zero</button><button id="bImp0">Importar base do Claude</button></div></div>`;
+      $('#bZero').onclick = async () => { await api.novoCiclo(a.id, { dias: [novoDia(0)], progressao: '', alertas: '' }); alunos = []; telaAluno(a.id); };
+      $('#bImp0').onclick = () => importar(async d => { await api.novoCiclo(a.id, d); alunos = []; telaAluno(a.id); });
+      return;
+    }
+    const D = JSON.parse(JSON.stringify(T.dados || {})); D.dias = D.dias || [{ ...novoDia(0) }]; if (!D.dias.length) D.dias.push(novoDia(0));
+    let dIdx = 0, hist = [];
+    const snap = () => { hist.push(JSON.stringify(D)); if (hist.length > 40) hist.shift(); };
+    const marca = () => { sujo = true; const s = $('#st'); if (s) { s.textContent = 'Alterações não salvas'; s.style.color = 'var(--warn)'; } };
+    const [cl, tx] = statusTreino(T.criado_em);
+    c.innerHTML = `
+      <div class="card">
+        <div class="row entre"><div><b>Montado em</b> <input type="date" id="criado" value="${esc(T.criado_em)}" style="width:auto;min-height:40px;padding:6px 8px"> <span class="chip ${cl}" style="display:inline-block">${tx}</span></div><span class="dica" id="st">Tudo salvo</span></div>
+        <div class="row" style="margin-top:10px"><button class="pri" id="bSalvar">Salvar e enviar ao aluno</button><button id="bPdf">PDF</button><button id="bDesf">Desfazer</button><button id="bMais">Mais…</button></div>
+      </div>
+      <div class="card">
+        <div class="row entre"><h3>Dias de treino</h3><button id="bDia">+ Dia</button></div>
+        <nav class="abas" id="abasD" style="margin-top:10px"></nav>
+        <div id="dia"></div>
+      </div>
+      <div class="card"><h3>Volume da semana</h3><p class="dica">Séries por grupo muscular (exercício que trabalha mais de um grupo conta meia série nos secundários). Referência para hipertrofia: 10 a 20 por grupo; iniciante 8 a 12.</p><div class="vol" id="vol"></div></div>
+      <div class="card"><h3>Progressão e alertas</h3>
+        <label style="margin-top:10px">Progressão (uma semana por linha)<textarea data-t="progressao" rows="5">${esc(D.progressao || '')}</textarea></label>
+        <label style="margin-top:10px">Alertas e regras (um por linha)<textarea data-t="alertas" rows="4">${esc(D.alertas || '')}</textarea></label></div>
+      <div class="ac" id="ac"></div>`;
+    const lim = () => parseInt(String(a.tempo || '').replace(/.*?(\d+)\s*min.*|.*?(\d+).*/, '$1$2')) || 0;
+    function resumoHTML(d) { const r = resumoDia(d), tot = r.musc + r.cardio, L = lim();
+      return `<span><b>${r.series}</b> séries</span><span><b>~${r.musc}</b> min musculação</span>${r.cardio ? `<span><b>${r.cardio}</b> min cardio</span>` : ''}<span>= <b>~${tot}</b> min</span>` + (L && tot > L ? `<span class="alerta">Passa ${tot - L} min do limite de ${L} min</span>` : ''); }
+    function abas() { $('#abasD').innerHTML = D.dias.map((d, i) => { const r = resumoDia(d); return `<button data-t="${i}" class="${i === dIdx ? 'on' : ''}">${esc(d.titulo || 'Dia ' + (i + 1))}<small>${r.series} séries · ~${r.musc + r.cardio} min</small></button>`; }).join(''); }
+    function vol() { const v = volume(D.dias, meus), ks = GRUPOS.filter(g => v[g]);
+      if (!ks.length) { $('#vol').innerHTML = '<p class="dica">Adicione exercícios para ver o volume.</p>'; return; }
+      const max = Math.max(22, ...ks.map(k => v[k]));
+      $('#vol').innerHTML = ks.map(k => { const n = v[k], cls = ['Condicionamento', 'Mobilidade', 'Core', 'Lombar'].includes(k) ? '' : n < 8 ? 'lo' : n > 22 ? 'hi' : '';
+        return `<div class="vr"><span>${k}</span><div class="vb"><i class="${cls}" style="width:${(n / max * 100).toFixed(1)}%"></i></div><span>${br(n)}</span></div>`; }).join(''); }
+    function dia() {
+      const d = D.dias[dIdx]; if (!d) { $('#dia').innerHTML = '<p class="vazio">Nenhum dia.</p>'; return; }
+      $('#dia').innerHTML = `
+        <div class="resumo" id="resumo">${resumoHTML(d)}</div>
+        <div class="g2"><label>Nome do dia<input data-d="titulo" value="${esc(d.titulo)}"></label><label>Foco<input data-d="foco" value="${esc(d.foco)}" placeholder="ex.: Superior A – Peito + costas"></label></div>
+        <label style="margin-top:8px">Recado do dia (opcional)<input data-d="nota" value="${esc(d.nota)}"></label>
+        <div style="margin-top:12px">${d.exercicios.map((e, i) => cartao(e, i)).join('') || '<p class="vazio">Sem exercícios ainda.</p>'}</div>
+        <button class="pri" id="bEx" style="width:100%">+ Adicionar exercício</button>
+        <label style="margin-top:12px">Cardio após a musculação<textarea data-d="cardio" rows="2" placeholder="ex.: Esteira inclinada · 20 min em Z2">${esc(d.cardio)}</textarea></label>
+        <div class="row" style="margin-top:12px"><button data-y="esq">← Mover dia</button><button data-y="dir">Mover dia →</button><button data-y="dup">Duplicar dia</button><button data-y="del" class="perigo">Excluir dia</button></div>`;
+      vol();
+    }
+    function cartao(e, i) {
+      const g = gruposOf(e, meus)[0] || '', f = e.nome && fotoDe(e.nome);
+      return `<div class="ex${e.metodo === 'Bi-set' ? ' bi' : ''}" data-i="${i}">
+        <div class="num">${i + 1}</div>
+        <div>
+          <div class="g2"><label>Exercício<input data-e="nome" value="${esc(e.nome)}" placeholder="Digite o começo do nome" autocomplete="off"></label>
+            <label>Método<select data-e="metodo">${METODOS.map(x => `<option${x === e.metodo ? ' selected' : ''}>${x}</option>`).join('')}</select></label></div>
+          <div class="f4" style="margin-top:8px">
+            <label>Séries<input data-e="series" value="${esc(e.series)}" inputmode="numeric"></label>
+            <label>Reps<input data-e="reps" value="${esc(e.reps)}"></label>
+            <label>Descanso<input data-e="descanso" value="${esc(e.descanso)}"></label>
+            <label>Grupo<select data-e="grupo"><option value="">${g ? esc(g) + ' (auto)' : '—'}</option>${GRUPOS.map(x => `<option${x === e.grupo ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+          </div>
+          <div class="row" style="margin-top:8px;align-items:flex-start">${f ? `<img src="${esc(f)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px">` : ''}
+            <label style="flex:1">Como fazer<textarea data-e="como" rows="2">${esc(e.como)}</textarea></label></div>
+          <label style="margin-top:8px">Substituição<input data-e="sub" value="${esc(e.sub)}"></label>
+          <div class="ferr"><button data-x="up" aria-label="Subir">↑</button><button data-x="down" aria-label="Descer">↓</button><button data-x="dup">Duplicar</button><button data-x="del" class="perigo">Excluir</button>
+            ${e.nome ? `<a href="${esc(linkVideo(e.nome, meus))}" target="_blank" rel="noopener">▶ vídeo</a>` : ''}</div>
+        </div></div>`;
+    }
+    const atualizaContas = () => { const d = D.dias[dIdx]; if (!d) return; $('#resumo').innerHTML = resumoHTML(d); const r = resumoDia(d), sm = $('#abasD').children[dIdx]?.querySelector('small'); if (sm) sm.textContent = `${r.series} séries · ~${r.musc + r.cardio} min`; vol(); };
+    abas(); dia();
+
+    c.addEventListener('focusin', e => { if (e.target.matches('[data-d],[data-e],[data-t]')) snap(); });
+    c.addEventListener('input', e => {
+      const t = e.target, d = D.dias[dIdx];
+      if (t.id === 'criado') { marca(); return; }
+      if (t.dataset.t) D[t.dataset.t] = t.value;
+      else if (t.dataset.d) { d[t.dataset.d] = t.value; if (t.dataset.d === 'titulo') $('#abasD').children[dIdx].firstChild.textContent = t.value || 'Dia ' + (dIdx + 1); if (t.dataset.d === 'cardio') atualizaContas(); }
+      else if (t.dataset.e) { const i = +t.closest('.ex').dataset.i; d.exercicios[i][t.dataset.e] = t.value;
+        if (t.dataset.e === 'metodo') t.closest('.ex').classList.toggle('bi', t.value === 'Bi-set');
+        if (t.dataset.e === 'nome') { acSel = -1; acMostra(t); }
+        if (['series', 'descanso', 'reps', 'metodo', 'grupo'].includes(t.dataset.e)) atualizaContas(); }
+      else return;
+      marca();
+    });
+    c.addEventListener('change', e => { if (e.target.dataset.e !== 'nome') return; preenche(+e.target.closest('.ex').dataset.i); });
+    function preenche(i) { const ex = D.dias[dIdx].exercicios[i], l = libOf(ex.nome, meus);
+      if (l) { if (!ex.como) ex.como = l.como; if (!ex.sub) ex.sub = l.sub; marca(); } dia(); abas(); }
+    c.addEventListener('click', async e => {
+      const d = D.dias[dIdx], L = d && d.exercicios;
+      const t = e.target.closest('[data-t]'); if (t && t.parentElement.id === 'abasD') { dIdx = +t.dataset.t; abas(); dia(); return; }
+      if (e.target.id === 'bEx') { snap(); L.push(novoEx()); marca(); dia(); abas(); const ins = $$('#dia [data-e="nome"]'); ins[ins.length - 1].focus(); return; }
+      const y = e.target.closest('[data-y]');
+      if (y) { snap(); const k = y.dataset.y, Ds = D.dias;
+        if (k === 'esq' && dIdx > 0) { [Ds[dIdx - 1], Ds[dIdx]] = [Ds[dIdx], Ds[dIdx - 1]]; dIdx--; }
+        else if (k === 'dir' && dIdx < Ds.length - 1) { [Ds[dIdx + 1], Ds[dIdx]] = [Ds[dIdx], Ds[dIdx + 1]]; dIdx++; }
+        else if (k === 'dup') { Ds.splice(dIdx + 1, 0, JSON.parse(JSON.stringify(Ds[dIdx]))); dIdx++; Ds[dIdx].titulo += ' (cópia)'; }
+        else if (k === 'del') { if (!(await confirmar(`Excluir o dia “${Ds[dIdx].titulo}”?`, 'Excluir', true))) return; Ds.splice(dIdx, 1); dIdx = Math.max(0, dIdx - 1); }
+        else return;
+        marca(); abas(); dia(); return; }
+      const x = e.target.closest('[data-x]'); if (!x) return;
+      const i = +x.closest('.ex').dataset.i; snap();
+      if (x.dataset.x === 'up' && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]];
+      if (x.dataset.x === 'down' && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
+      if (x.dataset.x === 'dup') L.splice(i + 1, 0, { ...L[i] });
+      if (x.dataset.x === 'del') { const n = L[i].nome || 'Exercício'; L.splice(i, 1); toast(`“${n}” excluído`, { texto: 'Desfazer', fn: desfazer }); }
+      marca(); dia(); abas();
+    });
+    $('#bDia').onclick = () => { snap(); D.dias.push(novoDia(D.dias.length)); dIdx = D.dias.length - 1; marca(); abas(); dia(); };
+    function desfazer() { if (!hist.length) return toast('Nada para desfazer'); const v = JSON.parse(hist.pop()); Object.keys(D).forEach(k => delete D[k]); Object.assign(D, v); if (dIdx >= D.dias.length) dIdx = D.dias.length - 1; marca(); abas(); dia(); $$('[data-t="progressao"],[data-t="alertas"]').forEach(t => t.value = D[t.dataset.t] || ''); }
+    $('#bDesf').onclick = desfazer;
+    $('#bSalvar').onclick = async () => {
+      await ocupado($('#bSalvar'), async () => { T = await api.salvarTreino(T.id, D, $('#criado').value || null); });
+      sujo = false; $('#st').textContent = 'Salvo – o aluno já vê esta versão'; $('#st').style.color = 'var(--acc)'; alunos = []; toast('Treino salvo e enviado ao aluno.');
+    };
+    $('#bPdf').onclick = async () => { const { gerarPDF } = __pdf; await ocupado($('#bPdf'), () => gerarPDF({ aluno: a, treino: { ...T, dados: D, criado_em: $('#criado').value || T.criado_em }, meus, fotoUrl, professor: P })); };
+    $('#bMais').onclick = () => {
+      const m = modal(`<h2>Mais opções</h2><div style="display:grid;gap:8px;margin-top:12px">
+        <button id="mNovo" class="pri">Começar novo ciclo (treino novo hoje)</button>
+        <button id="mImp">Importar base do Claude (substitui este treino)</button>
+        <button id="mCop">Copiar texto para WhatsApp</button>
+        <button id="mJson">Copiar dados para o Claude ajustar</button>
+        <button id="mHist">Ver ciclos anteriores</button>
+        <button data-fechar>Fechar</button></div>`);
+      $('#mNovo', m.el).onclick = async () => { m.fechar(); if (sujo && !(await confirmar('Salvar as alterações deste treino antes de começar o novo ciclo?', 'Salvar e continuar'))) return;
+        if (sujo) await api.salvarTreino(T.id, D, $('#criado').value || null);
+        if (!(await confirmar('O treino atual vai para o histórico e começa um ciclo novo com data de hoje (copiando este treino como base). Continuar?', 'Começar novo ciclo'))) return;
+        await api.novoCiclo(a.id, D); sujo = false; alunos = []; toast('Novo ciclo criado. Ajuste os exercícios e salve.'); telaAluno(a.id); };
+      $('#mImp', m.el).onclick = () => { m.fechar(); importar(d => { snap(); Object.keys(D).forEach(k => delete D[k]); Object.assign(D, d); dIdx = 0; marca(); abas(); dia(); $$('[data-t]').forEach(t => { if (t.tagName === 'TEXTAREA') t.value = D[t.dataset.t] || ''; }); toast('Base importada. Revise e toque em Salvar.'); }); };
+      $('#mCop', m.el).onclick = () => { m.fechar(); copiar(textoWhats(a, D), 'Texto copiado – cole no WhatsApp'); };
+      $('#mJson', m.el).onclick = () => { m.fechar(); copiar(JSON.stringify({ nome: a.nome, idade: a.idade, sexo: a.sexo, objetivo: a.objetivo, nivel: a.nivel, freq: a.freq, tempo: a.tempo, limitacoes: a.limitacoes, ...D }, null, 1), 'Dados copiados – cole no chat do Claude'); };
+      $('#mHist', m.el).onclick = async () => { const l = await api.ciclos(a.id); m.fechar();
+        modal(`<h2>Ciclos de treino</h2><div style="margin-top:10px">${l.map(t => `<div class="sess"><span>Montado em <b>${fmt(t.criado_em)}</b></span><small>${t.ativo ? 'atual' : 'anterior'}</small></div>`).join('')}</div><div class="row fim" style="margin-top:12px"><button data-fechar>Fechar</button></div>`); };
+    };
+
+    // ----- busca de exercícios (autocomplete) -----
+    let acInp = null, acSel = -1;
+    function acMostra(inp) {
+      acInp = inp; const q = inp.value.trim(), r = buscarExercicios(q, meus), ac = $('#ac');
+      if (!q) { ac.style.display = 'none'; return; }
+      const exato = r.some(x => norm(x.nome) === norm(q));
+      ac.innerHTML = r.map((x, i) => { const f = fotoDe(x.nome); return `<button type="button" data-ac="${esc(x.nome)}" class="${i === acSel ? 'sel' : ''}">${f ? `<img src="${esc(f)}" alt="">` : '<span class="ni"></span>'}<span>${esc(x.nome)}<small>${esc(x.g || '')}${x.meu ? ' · meu' : ''}</small></span></button>`; }).join('')
+        + (exato ? '' : `<button type="button" data-acnovo="1" class="novo">+ Cadastrar “${esc(q)}” como exercício novo</button>`);
+      const b = inp.getBoundingClientRect(); ac.style.left = (b.left + scrollX) + 'px'; ac.style.top = (b.bottom + scrollY + 4) + 'px'; ac.style.width = Math.max(b.width, 260) + 'px'; ac.style.display = 'block';
+    }
+    const acFecha = () => { $('#ac').style.display = 'none'; acSel = -1; };
+    c.addEventListener('focusin', e => { if (e.target.dataset.e === 'nome' && e.target.value) acMostra(e.target); });
+    c.addEventListener('keydown', e => { if (e.target.dataset.e !== 'nome' || $('#ac').style.display !== 'block') return; const n = $('#ac').children.length;
+      if (e.key === 'ArrowDown') { acSel = (acSel + 1) % n; acMostra(e.target); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { acSel = (acSel - 1 + n) % n; acMostra(e.target); e.preventDefault(); }
+      else if (e.key === 'Enter' && acSel >= 0) { $('#ac').children[acSel].click(); e.preventDefault(); }
+      else if (e.key === 'Escape') acFecha(); });
+    $('#ac').addEventListener('mousedown', e => e.preventDefault());
+    $('#ac').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +acInp.closest('.ex').dataset.i;
+      if (b.dataset.acnovo) { const q = acInp.value.trim(); acFecha(); editarExercicio({ nome: q }, async salvo => { await carregarMeus(); const ex = D.dias[dIdx].exercicios[i]; ex.nome = salvo.nome; ex.como = ex.como || salvo.como || ''; ex.sub = ex.sub || salvo.sub || ''; marca(); dia(); abas(); }); return; }
+      acFecha(); D.dias[dIdx].exercicios[i].nome = b.dataset.ac; marca(); preenche(i); });
+    document.addEventListener('click', function fora(e) { if (!document.body.contains(c)) { document.removeEventListener('click', fora); return; } if (!e.target.closest('#ac') && e.target.dataset.e !== 'nome') acFecha(); });
+  }
+
+  function importar(aplicar) {
+    const m = modal(`<h2>Importar base do Claude</h2><p class="dica">Cole o bloco de dados que o Claude mandou no chat (começa com <b>{</b>).</p>
+      <textarea id="impTxt" rows="10" style="margin-top:10px;font-family:monospace;font-size:14px"></textarea><p class="dica" id="impErr" style="color:var(--warn)"></p>
+      <div class="row fim"><button data-fechar>Cancelar</button><button class="pri" id="impOk">Importar</button></div>`);
+    $('#impOk', m.el).onclick = async () => {
+      const t = $('#impTxt', m.el).value; const s = t.indexOf('{'), f = t.lastIndexOf('}');
+      try { const o = JSON.parse(t.slice(s, f + 1)); if (!Array.isArray(o.dias)) throw 0;
+        const S = v => String(v ?? '');
+        const d = { dias: o.dias.map(x => ({ titulo: S(x.titulo), foco: S(x.foco), nota: S(x.nota), cardio: S(x.cardio),
+          exercicios: (x.exercicios || []).map(e => ({ ...novoEx(), ...Object.fromEntries(Object.entries(e).map(([k, v]) => [k, S(v)])) })) })), progressao: S(o.progressao), alertas: S(o.alertas) };
+        m.fechar(); await aplicar(d);
+      } catch (e) { $('#impErr', m.el).textContent = 'Não consegui ler esse texto. Copie o bloco inteiro, do { até o }.'; }
+    };
+  }
+
+  function textoWhats(a, D) {
+    let t = `*TREINO – ${a.nome.toUpperCase()}*\n`;
+    D.dias.forEach(d => { t += `\n*${d.titulo}${d.foco ? ' – ' + d.foco : ''}*\n`; if (d.nota) t += `_${d.nota}_\n`;
+      d.exercicios.forEach((e, i) => { t += `${i + 1}. ${e.nome} – ${e.series}x${e.reps} | desc. ${e.descanso}${e.metodo !== 'Normal' ? ' | ' + e.metodo : ''}\n`; });
+      if (d.cardio) t += `Cardio: ${d.cardio}\n`; });
+    if (D.progressao) t += `\n*Progressão*\n${D.progressao}\n`; if (D.alertas) t += `\n*Atenção*\n${D.alertas}\n`;
+    return t;
+  }
+
+  // ---------- DADOS ----------
+  function abaDados(a, c) {
+    const campo = (k, t, extra = '') => `<label>${t}<input name="${k}" value="${esc(a[k] || '')}" ${extra}></label>`;
+    c.innerHTML = `<form class="card" id="fDados"><h3>Dados do aluno</h3>
+      <div class="grid" style="margin-top:10px">${campo('nome', 'Nome', 'required')}${campo('idade', 'Idade', 'inputmode="numeric"')}
+        <label>Sexo<select name="sexo">${['', 'Masculino', 'Feminino'].map(x => `<option${x === a.sexo ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+        ${campo('objetivo', 'Objetivo')}
+        <label>Nível<select name="nivel">${['', 'Iniciante', 'Intermediário', 'Avançado'].map(x => `<option${x === a.nivel ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+        ${campo('freq', 'Frequência', 'placeholder="ex.: 3x por semana"')}${campo('tempo', 'Tempo máximo por treino (min)', 'placeholder="ex.: 90"')}${campo('limitacoes', 'Lesões / limitações')}</div>
+      <label style="margin-top:10px">Observações<textarea name="obs">${esc(a.obs || '')}</textarea></label>
+      <p class="dica">Login do aluno: <b>${esc(a.email || '—')}</b></p>
+      <div class="row entre" style="margin-top:12px"><button type="button" class="perigo" id="bExcl">Excluir aluno</button><button class="pri" id="bSalvarD">Salvar dados</button></div></form>`;
+    $('#fDados').onsubmit = async e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+      const n = await ocupado($('#bSalvarD'), () => api.salvarAluno(a.id, f)); Object.assign(a, n); toast('Dados salvos.'); };
+    $('#bExcl').onclick = async () => { if (!(await confirmar(`Excluir ${a.nome}? Treinos, medidas, fotos e check-ins dele serão apagados.`, 'Excluir aluno', true))) return;
+      await api.excluirAluno(a.id); alunos = []; toast('Aluno excluído.'); telaAlunos(); };
+  }
+
+  // ---------- EVOLUÇÃO ----------
+  async function abaEvolucao(a, c) {
+    const [ms, fs] = await Promise.all([api.medidas(a.id), api.fotos(a.id)]);
+    const urls = await api.urls(fs.map(f => f.path)).catch(() => ({}));
+    const pesos = ms.filter(m => m.peso != null).map(m => ({ data: m.data, v: +m.peso })).reverse();
+    const ult = ms[0], alt = (ms.find(m => m.altura) || {}).altura, imc = ult && ult.peso && alt ? ult.peso / ((alt / 100) ** 2) : null;
+    const CAMPOS = [['peso', 'Peso (kg)'], ['altura', 'Altura (cm)'], ['gordura', '% gordura'], ['cintura', 'Cintura'], ['quadril', 'Quadril'], ['peito', 'Peito'], ['braco', 'Braço'], ['coxa', 'Coxa']];
+    c.innerHTML = `
+      <div class="stats"><div class="stat"><b>${ult && ult.peso ? br(ult.peso) : '–'}</b><span>peso atual (kg)</span></div>
+        <div class="stat"><b>${pesos.length > 1 ? (pesos[pesos.length - 1].v - pesos[0].v > 0 ? '+' : '') + br(pesos[pesos.length - 1].v - pesos[0].v) : '–'}</b><span>desde o início</span></div>
+        <div class="stat"><b>${imc ? br(imc) : '–'}</b><span>IMC</span></div></div>
+      <div class="card"><h3>Peso</h3>${grafico(pesos, ' kg')}</div>
+      <div class="card"><div class="row entre"><h3>Medidas</h3><button class="pri" id="bMed">+ Avaliação do mês</button></div>
+        <div class="scroll" style="margin-top:8px">${ms.length ? `<table class="tabela"><tr><th>Data</th>${CAMPOS.map(([, t]) => `<th>${t.replace(' (kg)', '').replace(' (cm)', '')}</th>`).join('')}<th>Por</th><th></th></tr>
+          ${ms.map(m => `<tr><td>${fmt(m.data)}</td>${CAMPOS.map(([k]) => `<td>${m[k] != null ? br(m[k]) : ''}</td>`).join('')}<td>${m.por === 'professor' ? 'Você' : 'Aluno'}</td><td><button class="voltar perigo" data-dm="${esc(m.id)}" aria-label="Apagar">✕</button></td></tr>`).join('')}</table>` : '<p class="vazio">Nenhuma medida ainda. O aluno registra por semana e você por mês.</p>'}</div></div>
+      <div class="card"><div class="row entre"><h3>Fotos de evolução</h3><label class="btn pri">+ Foto<input type="file" accept="image/*" id="fFoto" hidden></label></div>
+        <div class="fotos" style="margin-top:10px">${fs.map(f => `<figure>${urls[f.path] ? `<a href="${esc(urls[f.path])}" target="_blank" rel="noopener"><img src="${esc(urls[f.path])}" alt="${esc(f.legenda || '')}" loading="lazy"></a>` : '<img alt="">'}<figcaption>${fmt(f.data)}${f.legenda ? ' · ' + esc(f.legenda) : ''}</figcaption></figure>`).join('') || '<p class="dica">Nenhuma foto ainda.</p>'}</div></div>`;
+    $('#bMed').onclick = () => {
+      const m = modal(`<h2>Avaliação do mês</h2><form id="fMed"><label style="margin-top:10px">Data<input type="date" name="data" value="${hoje()}"></label>
+        <div class="g2" style="margin-top:10px">${CAMPOS.map(([k, t]) => `<label>${t}<input name="${k}" inputmode="decimal" value="${k === 'altura' && alt ? br(alt) : ''}"></label>`).join('')}</div>
+        <label style="margin-top:10px">Observações<textarea name="obs"></textarea></label>
+        <div class="row fim" style="margin-top:12px"><button type="button" data-fechar>Cancelar</button><button class="pri" id="bOkM">Salvar</button></div></form>`);
+      $('#fMed', m.el).onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), r = { aluno_id: a.id, data: f.get('data') || hoje(), obs: f.get('obs'), por: 'professor' };
+        CAMPOS.forEach(([k]) => r[k] = num(f.get(k)));
+        if (CAMPOS.every(([k]) => r[k] == null)) { toast('Preencha pelo menos uma medida.'); return; }
+        await ocupado($('#bOkM', m.el), () => api.addMedida(r)); m.fechar(); toast('Avaliação salva.'); telaAluno(a.id, 'evolucao'); };
+    };
+    c.querySelectorAll('[data-dm]').forEach(b => b.onclick = async () => { if (!(await confirmar('Apagar esta medida?', 'Apagar', true))) return; await api.delMedida(b.dataset.dm); telaAluno(a.id, 'evolucao'); });
+    $('#fFoto').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { toast('Enviando foto…'); await api.enviarFoto(a.id, await reduzImagem(f), 'Avaliação', hoje()); toast('Foto enviada.'); telaAluno(a.id, 'evolucao'); } catch (x) { toast(x.message); } };
+  }
+
+  // ---------- CHECK-INS ----------
+  async function abaCheckins(a, c) {
+    const ss = await api.sessoes(a.id), fin = ss.filter(s => s.finalizado_em);
+    const desde = n => fin.filter(s => diasDesde(s.iniciado_em) < n);
+    const s7 = desde(7), s30 = desde(30), card = s30.length ? Math.round(s30.filter(s => s.fez_cardio).length / s30.length * 100) : null;
+    c.innerHTML = `
+      <div class="stats"><div class="stat"><b>${s7.length}</b><span>treinos em 7 dias</span></div><div class="stat"><b>${s30.length}</b><span>treinos em 30 dias</span></div><div class="stat"><b>${card == null ? '–' : card + '%'}</b><span>fez cardio (30 dias)</span></div></div>
+      <div class="card"><h3>Últimos treinos</h3>
+        ${ss.map(s => { const dur = s.finalizado_em ? Math.round((new Date(s.finalizado_em) - new Date(s.iniciado_em)) / 6e4) : null;
+          return `<div class="sess"><span><b>${esc(s.dia || 'Treino')}</b> · ${fmt(s.iniciado_em)} às ${fmtHora(s.iniciado_em)}${s.obs ? `<br><small>“${esc(s.obs)}”</small>` : ''}</span>
+            <small style="text-align:right">${s.finalizado_em ? `${dur} min · ${s.exercicios_feitos ?? '?'}/${s.exercicios_total ?? '?'} exerc.<br>${s.fez_cardio ? '✅ fez cardio' : '❌ sem cardio'}` : 'Em andamento / não finalizado'}</small></div>`; }).join('') || '<p class="vazio">O aluno ainda não registrou treinos.</p>'}</div>`;
+  }
+
+  // ================= BANCO DE EXERCÍCIOS =================
+  async function telaExercicios() {
+    moldura('Exercícios', 'Seu banco de exercícios', '<p class="vazio">Carregando…</p>', 'exercicios');
+    await carregarMeus();
+    $('#main').innerHTML = `
+      <div class="card"><p class="dica" style="margin:0 0 10px">O app já vem com ~185 exercícios. Aqui você cadastra os que faltam e coloca foto e vídeo próprios em qualquer exercício: eles aparecem para todos os seus alunos.</p>
+        <div class="row"><input id="bq" placeholder="Buscar exercício" style="flex:1"><button class="pri" id="bNovoEx">+ Cadastrar</button></div>
+        <div class="lista" id="res" style="margin-top:10px"></div></div>
+      <div class="card"><h3>Seus exercícios e personalizados (${meus.size})</h3><div class="lista" id="meusL" style="margin-top:10px"></div></div>`;
+    const linha = x => { const f = fotoDe(x.nome); return `<button class="item" data-ex="${esc(x.nome)}" style="grid-template-columns:auto minmax(0,1fr)">${f ? `<img src="${esc(f)}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover;grid-row:1/3">` : '<span style="width:48px;height:48px;border-radius:8px;background:var(--bg);grid-row:1/3"></span>'}<b>${esc(x.nome)}</b><small style="grid-column:2">${esc(x.g || x.grupo || '')}${meus.has(norm(x.nome)) ? ' · personalizado' : ''}</small></button>`; };
+    const desenha = () => { const q = $('#bq').value; $('#res').innerHTML = q ? (buscarExercicios(q, meus).map(linha).join('') || '<p class="dica">Nada encontrado. Use “+ Cadastrar”.</p>') : ''; };
+    $('#meusL').innerHTML = [...meus.values()].sort((a, b) => a.nome.localeCompare(b.nome)).map(linha).join('') || '<p class="dica">Nenhum ainda.</p>';
+    $('#bq').oninput = desenha;
+    $('#bNovoEx').onclick = () => editarExercicio({ nome: $('#bq').value.trim() }, () => telaExercicios());
+    $('#main').onclick = e => { const b = e.target.closest('[data-ex]'); if (!b) return; const n = b.dataset.ex, c = meus.get(norm(n)), l = libOf(n, meus);
+      editarExercicio(c || { nome: n, grupo: l ? l.g.split(',')[0] : '', como: l ? l.como : '', sub: l ? l.sub : '' }, () => telaExercicios()); };
+  }
+
+  function editarExercicio(ex, depois) {
+    let fotoPath = ex.foto_path || '', novaFoto = null;
+    const m = modal(`<h2>${ex.id ? 'Editar exercício' : 'Cadastrar exercício'}</h2>
+      <form id="fEx"><div class="g2" style="margin-top:10px"><label>Nome<input name="nome" value="${esc(ex.nome || '')}" required></label>
+        <label>Grupo principal<select name="grupo">${GRUPOS.map(g => `<option${g === (ex.grupo || '') ? ' selected' : ''}>${g}</option>`).join('')}</select></label></div>
+      <label style="margin-top:10px">Como fazer (aparece para o aluno)<textarea name="como" rows="3">${esc(ex.como || '')}</textarea></label>
+      <div class="g2" style="margin-top:10px"><label>Substituição<input name="sub" value="${esc(ex.sub || '')}"></label><label>Busca do vídeo no YouTube<input name="busca" value="${esc(ex.busca || '')}" placeholder="como fazer ..."></label></div>
+      <label style="margin-top:10px">Link de um vídeo específico (opcional)<input name="video" value="${esc(ex.video || '')}" placeholder="https://youtube.com/..." inputmode="url"></label>
+      <div class="row" style="margin-top:10px;align-items:center"><span id="prev">${fotoPath && fotoUrl[fotoPath] ? `<img src="${esc(fotoUrl[fotoPath])}" style="width:80px;height:80px;object-fit:cover;border-radius:10px">` : ''}</span>
+        <label class="btn">${fotoPath ? 'Trocar foto' : '+ Foto do exercício'}<input type="file" accept="image/*" id="exFoto" hidden></label></div>
+      <p class="dica">Use fotos suas ou que você tenha direito de usar.</p>
+      <div class="row entre" style="margin-top:14px">${ex.id ? '<button type="button" class="perigo" id="exDel">Remover personalização</button>' : '<span></span>'}<div class="row"><button type="button" data-fechar>Cancelar</button><button class="pri" id="exOk">Salvar</button></div></div></form>`);
+    $('#exFoto', m.el).onchange = async e => { const f = e.target.files[0]; if (!f) return; novaFoto = await reduzImagem(f, 800); $('#prev', m.el).innerHTML = `<img src="${URL.createObjectURL(novaFoto)}" style="width:80px;height:80px;object-fit:cover;border-radius:10px">`; };
+    $('#fEx', m.el).onsubmit = async e => {
+      e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); f.nome = f.nome.trim();
+      if (f.video && !/^https:\/\//.test(f.video)) { toast('O link do vídeo precisa começar com https://'); return; }
+      const salvo = await ocupado($('#exOk', m.el), async () => {
+        if (novaFoto) fotoPath = await api.enviarFotoExercicio(P.id, novaFoto);
+        return api.salvarExercicio({ ...(ex.id ? { id: ex.id } : {}), professor_id: P.id, ...f, foto_path: fotoPath || null });
+      });
+      m.fechar(); toast('Exercício salvo.'); await carregarMeus(); depois && depois(salvo);
+    };
+    if (ex.id) $('#exDel', m.el).onclick = async () => { await api.delExercicio(ex.id); m.fechar(); await carregarMeus(); toast('Personalização removida.'); depois && depois(ex); };
+  }
+
+  telaAlunos();
+}
+
+return { iniciarProfessor };
+})();
+// ===== js/aluno.js =====
+const __aluno = (() => {
+// Fifitrat – área do aluno
+const { $, $$, esc, hoje, fmt, fmtHora, diasDesde, num, br, toast, modal, confirmar, ocupado, reduzImagem, grafico } = __ui;
+const { norm, libOf, linkVideo, resumoDia } = __lib;
+
+function iniciarAluno(ctx) {
+  const { api, eu } = ctx, A = eu.aluno, app = $('#app');
+  let T = null, meus = new Map(), fotoUrl = {}, sessoes = [], aberta = null, timer = null;
+  const chaveFeitos = id => 'fifitrat-feitos-' + id;
+  const lerFeitos = id => { try { return new Set(JSON.parse(localStorage.getItem(chaveFeitos(id)) || '[]')); } catch (e) { return new Set(); } };
+  const gravarFeitos = (id, s) => { try { localStorage.setItem(chaveFeitos(id), JSON.stringify([...s])); } catch (e) {} };
+
+  function moldura(corpo, aba) {
+    clearInterval(timer);
+    app.innerHTML = `
+      <header class="topo"><h1>Fifitrat<small>${esc(A.nome)}</small></h1><button id="bConta">Conta</button></header>
+      <main class="wrap" id="main">${corpo}</main>
+      <nav class="nav">${[['treino', '🏋️', 'Treino'], ['evolucao', '📈', 'Evolução'], ['historico', '🗓️', 'Histórico']].map(([k, i, t]) => `<button data-nav="${k}" class="${k === aba ? 'on' : ''}"><b>${i}</b>${t}</button>`).join('')}</nav>`;
+    $('#bConta').onclick = () => ctx.conta(eu);
+    $$('[data-nav]').forEach(b => b.onclick = () => ({ treino: telaInicio, evolucao: telaEvolucao, historico: telaHistorico })[b.dataset.nav]());
+  }
+
+  async function carregar() {
+    const [t, ex, ss] = await Promise.all([api.treinoAtivo(A.id), api.exercicios(A.professor_id).catch(() => []), api.sessoes(A.id)]);
+    T = t; sessoes = ss; meus = new Map(ex.map(x => [norm(x.nome), x]));
+    fotoUrl = await api.urls(ex.map(x => x.foto_path).filter(Boolean)).catch(() => ({}));
+    aberta = sessoes.find(s => !s.finalizado_em && (Date.now() - new Date(s.iniciado_em)) < 6 * 36e5) || null;
+  }
+  const fotoDe = nome => { const c = meus.get(norm(nome)); return c && c.foto_path ? fotoUrl[c.foto_path] : null; };
+
+  // ================= INÍCIO =================
+  async function telaInicio() {
+    moldura('<p class="vazio">Carregando seu treino…</p>', 'treino');
+    try { await carregar(); } catch (e) { $('#main').innerHTML = `<p class="vazio">${esc(e.message)}</p>`; return; }
+    const dias = (T && T.dados && T.dados.dias) || [];
+    if (!dias.length) { $('#main').innerHTML = `<div class="hero"><h2>Olá, ${esc(A.nome.split(' ')[0])}!</h2><p>Seu personal${eu.professorNome ? ' ' + esc(eu.professorNome) : ''} ainda está montando seu treino. Assim que ele salvar, aparece aqui.</p></div>`; return; }
+    const ult = sessoes.find(s => s.finalizado_em), iUlt = ult ? dias.findIndex(d => d.titulo === ult.dia) : -1, sugerido = iUlt >= 0 ? (iUlt + 1) % dias.length : 0;
+    const semana = sessoes.filter(s => s.finalizado_em && diasDesde(s.iniciado_em) < 7).length;
+    $('#main').innerHTML = `
+      <div class="hero"><h2>Bora treinar, ${esc(A.nome.split(' ')[0])}!</h2>
+        <p>${semana ? `Você treinou ${semana}x nos últimos 7 dias.` : 'Nenhum treino nos últimos 7 dias. Hoje é dia!'}${eu.professorNome ? ' · Personal: ' + esc(eu.professorNome) : ''}</p>
+        ${aberta ? `<button class="pri grande" style="margin-top:14px" data-dia="${Math.max(0, dias.findIndex(d => d.titulo === aberta.dia))}">Continuar treino em andamento (${esc(aberta.dia)})</button>` : ''}
+        <div class="dias">${dias.map((d, i) => { const r = resumoDia(d); return `<button class="dia-btn" data-dia="${i}"><span><b style="font-size:19px">${esc(d.titulo)}</b>${i === sugerido && !aberta ? ' <span class="tag" style="background:#fff">próximo</span>' : ''}<small>${esc(d.foco || '')}${d.foco ? ' · ' : ''}${d.exercicios.length} exercícios · ~${r.musc + r.cardio} min</small></span><span aria-hidden="true">›</span></button>`; }).join('')}</div></div>
+      ${T.dados.alertas || T.dados.progressao ? `<div class="card"><h3>Orientações do seu personal</h3>
+        ${T.dados.alertas ? `<ul style="margin:8px 0 0;padding-left:20px">${T.dados.alertas.split('\n').filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+        ${T.dados.progressao ? `<details class="mais"><summary>Como evoluir nas próximas semanas</summary><ul style="margin:4px 0 0;padding-left:20px">${T.dados.progressao.split('\n').filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}</div>` : ''}
+      <p class="dica" style="text-align:center">Treino montado em ${fmt(T.criado_em)}</p>`;
+    $('#main').onclick = e => { const b = e.target.closest('[data-dia]'); if (b) telaDia(+b.dataset.dia); };
+  }
+
+  // ================= TREINO DO DIA =================
+  function telaDia(i) {
+    const d = T.dados.dias[i]; if (!d) return telaInicio();
+    const emAndamento = aberta && aberta.dia === d.titulo ? aberta : null;
+    const feitos = emAndamento ? lerFeitos(emAndamento.id) : new Set();
+    moldura(`
+      <button class="voltar" id="bVoltar">← Meus treinos</button>
+      <div id="barra" class="fixa"></div>
+      <h2 style="margin:6px 0 2px">${esc(d.titulo)}</h2>${d.foco ? `<p class="dica" style="margin:0 0 6px">${esc(d.foco)}</p>` : ''}
+      ${d.nota ? `<div class="ok-box" style="margin:8px 0 12px">📌 ${esc(d.nota)}</div>` : ''}
+      <div id="lista">${d.exercicios.map((e, k) => cartao(e, k, feitos.has(k))).join('')}</div>
+      ${d.cardio ? `<div class="card"><h3>Cardio no final</h3><p style="margin:6px 0 0">${esc(d.cardio)}</p></div>` : ''}
+      <div id="rodape"></div>`, 'treino');
+    $('#bVoltar').onclick = telaInicio;
+    function cartao(e, k, feito) {
+      const l = libOf(e.nome, meus), f = fotoDe(e.nome), sub = e.sub || (l && l.sub), como = e.como || (l && l.como);
+      return `<div class="exa${feito ? ' feito' : ''}" data-k="${k}">
+        ${f ? `<img src="${esc(f)}" alt="${esc(e.nome)}" loading="lazy">` : `<div class="ph">${k + 1}</div>`}
+        <div><h3>${esc(e.nome)}</h3>
+          <div class="meta"><span><b>${esc(e.series)}x${esc(e.reps)}</b></span><span>Descanso <b>${esc(e.descanso)}</b></span>${e.metodo && e.metodo !== 'Normal' ? `<span class="tag">${esc(e.metodo)}</span>` : ''}</div>
+          ${como ? `<p class="det">${esc(como)}</p>` : ''}
+          <div class="row" style="margin-top:6px"><a href="${esc(linkVideo(e.nome, meus))}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:none">▶ Ver vídeo</a></div>
+          ${sub ? `<details class="mais"><summary>Aparelho ocupado? Veja a substituição</summary><p class="det" style="margin-top:0">${esc(sub)}</p></details>` : ''}
+          ${emAndamento ? `<button class="check" data-feito="${k}">${feito ? '✓ Feito' : 'Marcar como feito'}</button>` : ''}
+        </div></div>`;
+    }
+    function barra() {
+      if (!emAndamento) { $('#barra').innerHTML = ''; $('#rodape').innerHTML = `<button class="pri grande" id="bIniciar">▶ Iniciar treino</button><p class="dica" style="text-align:center">Ao iniciar, seu personal vê que você está treinando.</p>`;
+        $('#bIniciar').onclick = iniciar; return; }
+      const tot = d.exercicios.length, n = feitos.size, min = () => Math.floor((Date.now() - new Date(emAndamento.iniciado_em)) / 6e4);
+      $('#barra').innerHTML = `<div class="barra-treino"><div style="flex:1"><b id="tempo">${min()} min</b> <span class="dica">· ${n}/${tot} exercícios</span><div class="prog"><i style="width:${tot ? n / tot * 100 : 0}%"></i></div></div><button class="pri" id="bFim">Finalizar</button></div>`;
+      $('#rodape').innerHTML = `<button class="pri grande" id="bFim2">Finalizar treino</button><div class="row" style="justify-content:center;margin-top:8px"><button class="voltar perigo" id="bCanc">Cancelar este treino</button></div>`;
+      clearInterval(timer); timer = setInterval(() => { const t = $('#tempo'); if (t) t.textContent = min() + ' min'; else clearInterval(timer); }, 30000);
+      $('#bFim').onclick = $('#bFim2').onclick = finalizar;
+      $('#bCanc').onclick = async () => { if (!(await confirmar('Cancelar este treino? Ele não vai contar no seu histórico.', 'Cancelar treino', true))) return;
+        await api.cancelarSessao(emAndamento.id); localStorage.removeItem(chaveFeitos(emAndamento.id)); aberta = null; sessoes = sessoes.filter(s => s.id !== emAndamento.id); telaDia(i); };
+    }
+    async function iniciar() {
+      if (aberta && aberta.dia !== d.titulo) { if (!(await confirmar(`Você tem o ${aberta.dia} em andamento. Cancelar ele e começar o ${d.titulo}?`, 'Começar este'))) return; await api.cancelarSessao(aberta.id); }
+      aberta = await ocupado($('#bIniciar'), () => api.iniciarSessao(A.id, T.id, d.titulo, d.exercicios.length)); sessoes.unshift(aberta);
+      toast('Treino iniciado. Bom treino! 💪'); telaDia(i); window.scrollTo(0, 0);
+    }
+    function finalizar() {
+      const n = feitos.size, tot = d.exercicios.length;
+      const m = modal(`<h2>Finalizar treino</h2><p class="dica">${n} de ${tot} exercícios marcados.</p>
+        <p style="margin:14px 0 8px;font-weight:600">Você fez o cardio?${d.cardio ? `<br><span class="dica">${esc(d.cardio)}</span>` : ''}</p>
+        <div class="g2"><button data-c="1">✅ Sim, fiz</button><button data-c="0">❌ Não fiz</button></div>
+        <label style="margin-top:12px">Como foi o treino? (opcional)<textarea id="obsT" placeholder="ex.: senti o joelho no leg press, aumentei a carga no supino…"></textarea></label>
+        <div class="row fim" style="margin-top:12px"><button data-fechar>Voltar</button><button class="pri" id="bOkF" disabled>Salvar treino</button></div>`);
+      let cardio = null;
+      m.el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cardio = b.dataset.c === '1'; m.el.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('pri', x === b)); $('#bOkF', m.el).disabled = false; });
+      $('#bOkF', m.el).onclick = async () => {
+        await ocupado($('#bOkF', m.el), () => api.finalizarSessao(emAndamento.id, { fez_cardio: cardio, exercicios_feitos: n, obs: $('#obsT', m.el).value.trim() || null }));
+        localStorage.removeItem(chaveFeitos(emAndamento.id)); aberta = null; m.fechar(); toast('Treino registrado! Mandou bem 🔥'); telaInicio();
+      };
+    }
+    $('#lista').onclick = e => { const b = e.target.closest('[data-feito]'); if (!b || !emAndamento) return; const k = +b.dataset.feito;
+      feitos.has(k) ? feitos.delete(k) : feitos.add(k); gravarFeitos(emAndamento.id, feitos);
+      const card = b.closest('.exa'); card.classList.toggle('feito', feitos.has(k)); b.textContent = feitos.has(k) ? '✓ Feito' : 'Marcar como feito'; barra(); };
+    barra();
+  }
+
+  // ================= EVOLUÇÃO =================
+  async function telaEvolucao() {
+    moldura('<p class="vazio">Carregando…</p>', 'evolucao');
+    const [ms, fs] = await Promise.all([api.medidas(A.id), api.fotos(A.id)]);
+    const urls = await api.urls(fs.map(f => f.path)).catch(() => ({}));
+    const pesos = ms.filter(m => m.peso != null).map(m => ({ data: m.data, v: +m.peso })).reverse();
+    const ultAluno = ms.find(m => m.por === 'aluno'), falta = !ultAluno || diasDesde(ultAluno.data) >= 7, alt = (ms.find(m => m.altura) || {}).altura;
+    const CAMPOS = [['peso', 'Peso (kg)'], ['cintura', 'Cintura (cm)'], ['quadril', 'Quadril (cm)'], ['braco', 'Braço (cm)'], ['coxa', 'Coxa (cm)']];
+    $('#main').innerHTML = `
+      ${falta ? `<div class="ok-box" style="margin-bottom:12px"><b>Hora de registrar suas medidas da semana.</b><br><button class="pri" style="margin-top:8px" id="bMed2">Registrar agora</button></div>` : ''}
+      <div class="card"><div class="row entre"><h3>Peso</h3><button id="bMed">+ Medidas da semana</button></div>${grafico(pesos, ' kg')}</div>
+      <div class="card"><div class="row entre"><h3>Fotos de evolução</h3><label class="btn pri">+ Foto<input type="file" accept="image/*" id="fFoto" hidden></label></div>
+        <p class="dica">Tire sempre no mesmo lugar e luz: frente, lado e costas. Só você e seu personal veem.</p>
+        <div class="fotos" style="margin-top:10px">${fs.map(f => `<figure>${urls[f.path] ? `<img src="${esc(urls[f.path])}" alt="${esc(f.legenda || '')}" loading="lazy">` : '<img alt="">'}<figcaption>${fmt(f.data)}${f.legenda ? ' · ' + esc(f.legenda) : ''} <button class="voltar perigo" style="min-height:28px;padding:0" data-df="${esc(f.id)}" aria-label="Apagar foto">✕</button></figcaption></figure>`).join('') || '<p class="dica">Nenhuma foto ainda.</p>'}</div></div>
+      <div class="card"><h3>Histórico de medidas</h3><div class="scroll" style="margin-top:8px">${ms.length ? `<table class="tabela"><tr><th>Data</th><th>Peso</th><th>Cintura</th><th>Quadril</th><th>Braço</th><th>Coxa</th><th>Por</th></tr>
+        ${ms.map(m => `<tr><td>${fmt(m.data)}</td>${['peso', 'cintura', 'quadril', 'braco', 'coxa'].map(k => `<td>${m[k] != null ? br(m[k]) : ''}</td>`).join('')}<td>${m.por === 'professor' ? 'Personal' : 'Você'}</td></tr>`).join('')}</table>` : '<p class="vazio">Nenhuma medida ainda.</p>'}</div></div>`;
+    const abrirMed = () => {
+      const m = modal(`<h2>Medidas da semana</h2><p class="dica">Meça de manhã, em jejum, antes de treinar. Pode deixar em branco o que não mediu.</p>
+        <form id="fMed"><div class="g2" style="margin-top:10px">${CAMPOS.map(([k, t]) => `<label>${t}<input name="${k}" inputmode="decimal"></label>`).join('')}
+          <label>Altura (cm)<input name="altura" inputmode="decimal" value="${alt ? br(alt) : ''}"></label></div>
+          <div class="row fim" style="margin-top:12px"><button type="button" data-fechar>Cancelar</button><button class="pri" id="bOkM">Salvar</button></div></form>`);
+      $('#fMed', m.el).onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), r = { aluno_id: A.id, data: hoje(), por: 'aluno' };
+        [...CAMPOS.map(([k]) => k), 'altura'].forEach(k => r[k] = num(f.get(k)));
+        if (CAMPOS.every(([k]) => r[k] == null)) { toast('Preencha pelo menos o peso ou uma medida.'); return; }
+        await ocupado($('#bOkM', m.el), () => api.addMedida(r)); m.fechar(); toast('Medidas salvas! Seu personal já pode ver.'); telaEvolucao(); };
+    };
+    $('#bMed').onclick = abrirMed; if ($('#bMed2')) $('#bMed2').onclick = abrirMed;
+    $('#fFoto').onchange = e => { const file = e.target.files[0]; if (!file) return;
+      const m = modal(`<h2>Enviar foto</h2><p class="dica">Qual é o ângulo?</p><div class="g3" style="margin-top:10px">${['Frente', 'Lado', 'Costas'].map(x => `<button data-l="${x}">${x}</button>`).join('')}</div><div class="row fim" style="margin-top:12px"><button data-fechar>Cancelar</button></div>`);
+      m.el.querySelectorAll('[data-l]').forEach(b => b.onclick = async () => { m.fechar(); try { toast('Enviando foto…'); await api.enviarFoto(A.id, await reduzImagem(file), b.dataset.l, hoje()); toast('Foto enviada.'); telaEvolucao(); } catch (x) { toast(x.message); } }); };
+    $('#main').querySelectorAll('[data-df]').forEach(b => b.onclick = async () => { if (!(await confirmar('Apagar esta foto?', 'Apagar', true))) return; await api.delFoto(fs.find(f => f.id === b.dataset.df)); telaEvolucao(); });
+  }
+
+  // ================= HISTÓRICO =================
+  async function telaHistorico() {
+    moldura('<p class="vazio">Carregando…</p>', 'historico');
+    const ss = await api.sessoes(A.id), fin = ss.filter(s => s.finalizado_em);
+    const desde = n => fin.filter(s => diasDesde(s.iniciado_em) < n), s30 = desde(30);
+    const cardio = s30.length ? Math.round(s30.filter(s => s.fez_cardio).length / s30.length * 100) : null;
+    $('#main').innerHTML = `
+      <div class="stats"><div class="stat"><b>${desde(7).length}</b><span>treinos na semana</span></div><div class="stat"><b>${s30.length}</b><span>treinos no mês</span></div><div class="stat"><b>${cardio == null ? '–' : cardio + '%'}</b><span>com cardio</span></div></div>
+      <div class="card"><h3>Seus treinos</h3>${fin.map(s => `<div class="sess"><span><b>${esc(s.dia || 'Treino')}</b><br><small>${fmt(s.iniciado_em)} às ${fmtHora(s.iniciado_em)} · ${Math.round((new Date(s.finalizado_em) - new Date(s.iniciado_em)) / 6e4)} min</small></span><small style="text-align:right">${s.exercicios_feitos ?? '?'}/${s.exercicios_total ?? '?'} exerc.<br>${s.fez_cardio ? '✅ cardio' : '❌ sem cardio'}</small></div>`).join('') || '<p class="vazio">Seus treinos finalizados aparecem aqui.</p>'}</div>`;
+  }
+
+  telaInicio();
+}
+
+return { iniciarAluno };
+})();
+// ===== js/app.js =====
+(() => {
+// Fifitrat – início do app: escolhe banco real ou demonstração, faz login e abre a área certa
+const SUPABASE_URL='', SUPABASE_ANON_KEY='', NOME_APP='Fifitrat';
+const { $, esc, toast, modal, ocupado } = __ui;
+
+const configurado = /^https:\/\//.test(SUPABASE_URL) && SUPABASE_ANON_KEY && !/COLE_AQUI/.test(SUPABASE_ANON_KEY);
+const querDemo = new URLSearchParams(location.search).has('demo');
+let api;
+
+async function iniciar() {
+  api = __demo.criarApiDemo();
+  api.onAuth(ev => { if (ev === 'SIGNED_OUT') telaLogin(); if (ev === 'PASSWORD_RECOVERY') novaSenha(); });
+  const s = await api.sessao().catch(() => null);
+  if (s) abrir(); else telaLogin();
+}
+
+async function abrir() {
+  $('#app').innerHTML = `<div class="carregando"><div class="logo">${esc(NOME_APP)}</div><p>Carregando…</p></div>`;
+  try {
+    const eu = await api.quemSou();
+    if (!eu) return telaLogin();
+    const ctx = { api, eu, sair, conta };
+    if (eu.papel === 'aluno') __aluno.iniciarAluno(ctx);
+    else __prof.iniciarProfessor(ctx);
+  } catch (e) { console.error(e); telaLogin(e.message); }
+}
+
+function bannerDemo() {
+  if (!api.demo) return '';
+  return `<div class="ok-box" style="margin-bottom:14px;font-size:14px"><b>Modo demonstração</b> – os dados ficam só neste aparelho.<br>
+    Personal: <b>personal@demo.com</b> · Aluno: <b>aluno@demo.com</b> · senha <b>123456</b>
+    <div class="row" style="margin-top:8px"><button type="button" data-demo="personal@demo.com">Entrar como personal</button><button type="button" data-demo="aluno@demo.com">Entrar como aluno</button></div></div>`;
+}
+
+function telaLogin(erro) {
+  $('#app').innerHTML = `
+  <div class="login"><div class="card">
+    <div class="logo">${esc(NOME_APP)}</div>
+    <p class="dica" style="text-align:center;margin:0 0 16px">Treino, evolução e acompanhamento em um só lugar.</p>
+    ${bannerDemo()}
+    <div class="abas" role="tablist"><button class="on" data-aba="entrar">Entrar</button><button data-aba="criar">Sou personal: criar conta</button></div>
+    <form id="fLogin">
+      <div id="campoNome" hidden><label>Seu nome<input name="nome" autocomplete="name"></label></div>
+      <label style="margin-top:10px">E-mail<input name="email" type="email" autocomplete="email" required inputmode="email"></label>
+      <label style="margin-top:10px">Senha<input name="senha" type="password" autocomplete="current-password" required minlength="6"></label>
+      <p class="dica" id="erro" style="color:var(--warn)">${esc(erro || '')}</p>
+      <button class="pri grande" style="margin-top:8px" id="bEntrar">Entrar</button>
+    </form>
+    <div class="row entre" style="margin-top:12px"><button type="button" class="voltar" id="bEsqueci">Esqueci minha senha</button></div>
+    <p class="dica" id="dicaAluno">É aluno? Use o e-mail e a senha que seu personal te passou.</p>
+  </div></div>`;
+  let modo = 'entrar';
+  $('.abas').onclick = e => { const b = e.target.closest('[data-aba]'); if (!b) return; modo = b.dataset.aba;
+    $('.abas').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('#campoNome').hidden = modo !== 'criar'; $('#bEntrar').textContent = modo === 'criar' ? 'Criar minha conta de personal' : 'Entrar';
+    $('#dicaAluno').hidden = modo === 'criar'; $('[name=senha]').autocomplete = modo === 'criar' ? 'new-password' : 'current-password'; };
+  $('#fLogin').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target); $('#erro').textContent = '';
+    try {
+      await ocupado($('#bEntrar'), async () => {
+        if (modo === 'criar') {
+          if (!String(f.get('nome')).trim()) throw new Error('Escreva seu nome.');
+          const r = await api.cadastrarProfessor(String(f.get('nome')).trim(), String(f.get('email')), String(f.get('senha')));
+          if (r.confirmar) { $('#erro').style.color = 'var(--acc)'; $('#erro').textContent = 'Conta criada! Confirme pelo link que enviamos ao seu e-mail e depois entre.'; return; }
+        } else await api.entrar(String(f.get('email')), String(f.get('senha')));
+        abrir();
+      });
+    } catch (x) { $('#erro').style.color = 'var(--warn)'; $('#erro').textContent = x.message; }
+  };
+  $('#bEsqueci').onclick = async () => {
+    const email = $('[name=email]').value.trim(); if (!email) { $('#erro').textContent = 'Escreva seu e-mail acima e toque de novo em "Esqueci minha senha".'; return; }
+    try { await api.esqueciSenha(email); toast('Se o e-mail tiver cadastro, enviamos um link para criar nova senha.'); } catch (x) { toast(x.message); }
+  };
+  $('#app').querySelectorAll('[data-demo]').forEach(b => b.onclick = async () => { await api.entrar(b.dataset.demo, '123456'); abrir(); });
+}
+
+async function sair() { await api.sair(); telaLogin(); }
+
+function novaSenha() {
+  const m = modal(`<h2>Criar nova senha</h2><form><label style="margin-top:12px">Nova senha<input type="password" name="s" minlength="6" required autocomplete="new-password"></label>
+    <div class="row fim" style="margin-top:14px"><button class="pri">Salvar senha</button></div></form>`);
+  m.el.querySelector('form').onsubmit = async e => { e.preventDefault(); try { await api.trocarSenha(e.target.s.value); m.fechar(); toast('Senha alterada.'); abrir(); } catch (x) { toast(x.message); } };
+}
+
+function conta(eu) {
+  const m = modal(`<h2>Minha conta</h2><p class="dica">${esc(eu.user.email || '')}</p>
+    <form id="fSenha"><label style="margin-top:12px">Nova senha<input type="password" name="s" minlength="6" required autocomplete="new-password"></label>
+    <div class="row fim" style="margin-top:10px"><button class="pri">Trocar senha</button></div></form>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <div class="row entre"><button data-fechar>Fechar</button><button class="perigo" id="bSair">Sair do app</button></div>`);
+  m.el.querySelector('#fSenha').onsubmit = async e => { e.preventDefault(); try { await api.trocarSenha(e.target.s.value); m.fechar(); toast('Senha alterada.'); } catch (x) { toast(x.message); } };
+  m.el.querySelector('#bSair').onclick = () => { m.fechar(); sair(); };
+}
+
+
+iniciar();
+
+})();
+</script>
+</body>
+</html>
